@@ -298,19 +298,17 @@
         phoneP:    '+995 5XX XX XX XX',
         serviceL:  'სერვისი',
         serviceO0: 'აირჩიეთ სერვისი',
-        serviceO1: 'QEEG დიაგნოსტიკა',
-        serviceO2: 'Core 10 — 10 სესია',
-        serviceO3: 'TMS — 1 პროცედურა',
-        serviceO4: 'TMS + ფსიქოთერაპია',
-        serviceO5: 'ნეიროფიდბექი',
-        serviceO6: 'კონსულტაცია (კითხვები)',
-        serviceO7: 'სპეციალისტი ვარ — მიმართვა',
+        serviceO1: 'TMS',
+        serviceO2: 'ნეიროფიდბექი',
+        serviceO3: 'QEEG დიაგნოსტიკა',
+        serviceO4: 'კონსულტაცია',
+        serviceO5: 'სპეციალისტი ვარ — მიმართვა',
         msgL:      'შეტყობინება (სურვილისამებრ)',
         msgP:      'გაგვიზიარეთ, რაში გჭირდებათ დახმარება...',
         submitBtn: 'გაგზავნა',
         formNote:  'ვუპასუხებთ 24 საათის განმავლობაში',
-        successH:  'გამოგზავნილია ✓',
-        successP:  'გამოგვიგზავნეთ შეტყობინება. ვუპასუხებთ 24 საათის განმავლობაში.',
+        successH:  'WhatsApp იხსნება — გაგზავნისთვის დააჭირეთ Send-ს',
+        successP:  'შეტყობინება ჯერ არ გაგზავნილა — ის გაიგზავნება, როცა WhatsApp-ში Send-ს დააჭერთ. თუ WhatsApp არ გაიხსნა, დაგვირეკეთ: +995 511 44 00 99.',
       },
 
       footer: {
@@ -621,19 +619,17 @@
         phoneP:    '+995 5XX XX XX XX',
         serviceL:  'Service',
         serviceO0: 'Select a service',
-        serviceO1: 'QEEG Diagnostics',
-        serviceO2: 'Core 10 — 10 sessions',
-        serviceO3: 'TMS — single procedure',
-        serviceO4: 'TMS + Psychotherapy',
-        serviceO5: 'Neurofeedback',
-        serviceO6: 'Consultation (questions)',
-        serviceO7: 'I am a specialist — referral',
+        serviceO1: 'TMS',
+        serviceO2: 'Neurofeedback',
+        serviceO3: 'QEEG Diagnostics',
+        serviceO4: 'Consultation',
+        serviceO5: 'I am a specialist — referral',
         msgL:      'Message (optional)',
         msgP:      'Tell us how we can help...',
         submitBtn: 'Send',
         formNote:  'We respond within 24 hours',
-        successH:  'Sent ✓',
-        successP:  'Your message has been sent. We will respond within 24 hours.',
+        successH:  'WhatsApp is opening — tap Send to send it',
+        successP:  'Your message has not been sent yet — it is sent when you tap Send in WhatsApp. If WhatsApp did not open, call us: +995 511 44 00 99.',
       },
 
       footer: {
@@ -1169,19 +1165,17 @@
         phoneP:    '+995 5XX XX XX XX',
         serviceL:  'Услуга',
         serviceO0: 'Выберите услугу',
-        serviceO1: 'QEEG-диагностика',
-        serviceO2: 'Core 10 — 10 сеансов',
-        serviceO3: 'ТМС — 1 процедура',
-        serviceO4: 'ТМС + психотерапия',
-        serviceO5: 'Нейробиоуправление',
-        serviceO6: 'Консультация (вопросы)',
-        serviceO7: 'Я специалист — направление',
+        serviceO1: 'ТМС',
+        serviceO2: 'Нейробиоуправление',
+        serviceO3: 'QEEG-диагностика',
+        serviceO4: 'Консультация',
+        serviceO5: 'Я специалист — направление',
         msgL:      'Сообщение (по желанию)',
         msgP:      'Расскажите, чем мы можем помочь...',
         submitBtn: 'Отправить',
         formNote:  'Ответим в течение 24 часов',
-        successH:  'Отправлено ✓',
-        successP:  'Ваше сообщение отправлено. Мы ответим в течение 24 часов.',
+        successH:  'Открывается WhatsApp — нажмите «Отправить»',
+        successP:  'Сообщение ещё не отправлено — оно уйдёт, когда вы нажмёте «Отправить» в WhatsApp. Если WhatsApp не открылся, позвоните нам: +995 511 44 00 99.',
       },
 
       footer: {
@@ -1871,7 +1865,6 @@
       const optLabels = [
         t.contact.serviceO0, t.contact.serviceO1, t.contact.serviceO2,
         t.contact.serviceO3, t.contact.serviceO4, t.contact.serviceO5,
-        t.contact.serviceO6, t.contact.serviceO7,
       ];
       opts.forEach((o, i) => { if (optLabels[i]) txt(o, optLabels[i]); });
 
@@ -2115,7 +2108,7 @@
         const orig = window.__npmc_teamData && window.__npmc_teamData[key];
         const initials = orig ? orig.initials : key.toUpperCase();
         const name     = orig ? orig.name     : '';
-        body.innerHTML = `
+        const html = `
           <div class="modal-header">
             <div class="modal-header__icon" style="font-size:1.4rem;font-weight:700;color:var(--accent)">${initials}</div>
             <div>
@@ -2125,9 +2118,14 @@
           </div>
           ${d.content}
           <div class="modal-cta">
-            <a href="#contact" class="btn btn--primary" onclick="closeTeamModal()">${T[lang].teamModal.ctaBtn}</a>
+            <a href="#contact" class="btn btn--primary" data-close-fs>${T[lang].teamModal.ctaBtn}</a>
           </div>
         `;
+        if (!body || !modal) {
+          if (typeof window.openFs === 'function') window.openFs(html);
+          return;
+        }
+        body.innerHTML = html;
         modal.hidden = false;
         document.body.style.overflow = 'hidden';
         if (closer) closer.focus();

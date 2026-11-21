@@ -591,7 +591,7 @@
               <span>TMS სერტიფიცირებული</span>
               <span>ნეიროფიდბექი</span>
             </div>
-            <button type="button" class="team-card__detail-btn" onclick="openTeamModal('gg')">დეტალები →</button>
+            <button type="button" class="team-card__detail-btn" data-team="gg">დეტალები →</button>
           </div>
         </div>
         <div class="team-card fade-up">
@@ -608,7 +608,7 @@
               <span>M.S. — Capella University</span>
               <span>ნეიროფიდბექის დირექტორი (NYC)</span>
             </div>
-            <button type="button" class="team-card__detail-btn" onclick="openTeamModal('am')">დეტალები →</button>
+            <button type="button" class="team-card__detail-btn" data-team="am">დეტალები →</button>
           </div>
         </div>
       </div>
@@ -762,12 +762,10 @@
               <label for="service">სერვისი</label>
               <select id="service" name="service">
                 <option value="">აირჩიეთ სერვისი</option>
-                <option>QEEG დიაგნოსტიკა</option>
-                <option>Core 10 — 10 სესია</option>
-                <option>TMS 1 პროცედურა</option>
-                <option>TMS + ფსიქოთერაპია</option>
+                <option>TMS</option>
                 <option>ნეიროფიდბექი</option>
-                <option>კონსულტაცია (კითხვები)</option>
+                <option>QEEG დიაგნოსტიკა</option>
+                <option>კონსულტაცია</option>
                 <option>სპეციალისტი ვარ — მიმართვა</option>
               </select>
             </div>
@@ -780,8 +778,8 @@
             <p class="form__note">ვუპასუხებთ 24 საათის განმავლობაში</p>
           </form>
           <div class="form__success" id="formSuccess">
-            <h4>გამოგზავნილია ✓</h4>
-            <p>გამოგვიგზავნეთ შეტყობინება. ვუპასუხებთ 24 საათის განმავლობაში.</p>
+            <h4>WhatsApp იხსნება — გაგზავნისთვის დააჭირეთ Send-ს</h4>
+            <p>შეტყობინება ჯერ არ გაგზავნილა — ის გაიგზავნება, როცა WhatsApp-ში Send-ს დააჭერთ. თუ WhatsApp არ გაიხსნა, დაგვირეკეთ: +995 511 44 00 99.</p>
           </div>
         </div>
       </div>

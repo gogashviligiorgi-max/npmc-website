@@ -3205,3 +3205,6 @@ img, canvas, svg, video {
 @media (max-width: 480px) {
   .wa-float { bottom: 82px; right: 16px; }
 }
+
+/* Blog index cards: hover lift (was inline onmouseover) */
+.blog-card-lift:hover { transform: translateY(-4px); }

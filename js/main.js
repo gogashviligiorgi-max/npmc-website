@@ -248,6 +248,13 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && fsOverlay && !fsOverlay.hidden) closeFs();
 });
 
+// Buttons wired by data attributes (no inline onclick — the site's CSP blocks inline handlers).
+document.addEventListener('click', e => {
+  const teamBtn = e.target.closest('[data-team]');
+  if (teamBtn) { window.openTeamModal(teamBtn.dataset.team); return; }
+  if (e.target.closest('[data-close-fs]')) closeFs();
+});
+
 function openTeamModal(key) {
   const d = teamData[key];
   if (!d) return;
@@ -261,7 +268,7 @@ function openTeamModal(key) {
     </div>
     ${d.content}
     <div class="modal-cta">
-      <a href="#contact" class="btn btn--primary" onclick="closeFs()">დაჯავშნე კონსულტაცია</a>
+      <a href="#contact" class="btn btn--primary" data-close-fs>დაჯავშნე კონსულტაცია</a>
     </div>
   `);
 }
@@ -959,7 +966,7 @@ function openConditionModal(key) {
       <p>${d.treatment}</p>
     </div>
     <div class="modal-cta">
-      <a href="#contact" class="btn btn--primary" onclick="closeFs()">${lbl.book}</a>
+      <a href="#contact" class="btn btn--primary" data-close-fs>${lbl.book}</a>
     </div>
   `);
 
