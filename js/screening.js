@@ -339,6 +339,7 @@
       consent:   'ვეთანხმები, რომ ჩემი პასუხები და საკონტაქტო მონაცემები გადაეცეს NPMC-ს, რათა დამიკავშირდნენ. <a href="privacy.html" target="_blank" rel="noopener">კონფიდენციალურობის პოლიტიკა</a>',
       consentHint: 'თუ არ მონიშნავთ — შედეგს მაინც ნახავთ, მაგრამ არაფერი გაიგზავნება და მონაცემების შევსებაც საჭირო არ არის.',
       notSent:   'შედეგი მხოლოდ თქვენ ხედავთ — არაფერი გაგზავნილა. თუ გინდათ, რომ დაგიკავშირდეთ, დაგვირეკეთ: +995 511 44 00 99.',
+      phq9Item9: { level: 'მნიშვნელოვანია სპეციალისტთან საუბარი', band: 'orange', desc: 'თქვენი პასუხები მიუთითებს, რომ ახლა მნიშვნელოვანია სპეციალისტთან საუბარი — გთხოვთ, დაგვიკავშირდეთ დღესვე.', cta: 'დაგვირეკეთ: +995 511 44 00 99. ჩვენ მოგისმენთ და ერთად განვსაზღვრავთ შემდეგ ნაბიჯს.' },
       crisis:    '<strong>⚠️ თქვენ მონიშნეთ, რომ გქონიათ ფიქრები საკუთარი თავის დაზიანებაზე.</strong> ეს მნიშვნელოვანია — მარტო ნუ დარჩებით ამ ფიქრებთან. თუ ახლა საფრთხეში ხართ, <strong>დარეკეთ 112-ზე</strong> (უფასო, 24/7) ან მიმართეთ უახლოეს გადაუდებელ განყოფილებას. შეგიძლიათ დაგვირეკოთ: <a href="tel:+995511440099">+995 511 44 00 99</a> (ორშ–შაბ 10:00–19:00).',
     },
     en: {
@@ -346,9 +347,10 @@
       answerAll: 'Please answer all questions.',
       sent:      '✓ Results sent successfully. We will contact you.',
       sendFail:  'Sending failed. Please contact us directly.',
-      consent:   'I agree that my answers and contact details are sent to NPMC so they can contact me. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a>',
+      consent:   'I agree that my answers and contact details are sent to NPMC so they can contact me. <a href="privacy-en.html" target="_blank" rel="noopener">Privacy policy</a>',
       consentHint: 'If you leave this unticked you still see your result, but nothing is sent and you do not need to fill in your details.',
       notSent:   'Only you can see this result — nothing was sent. If you would like us to contact you, call +995 511 44 00 99.',
+      phq9Item9: { level: 'It is important to talk to a specialist', band: 'orange', desc: 'Your answers suggest that it is important to talk to a specialist now — please contact us today.', cta: 'Call us: +995 511 44 00 99. We will listen and work out the next step together.' },
       crisis:    '<strong>⚠️ You indicated thoughts of hurting yourself.</strong> This matters — please do not stay alone with these thoughts. If you are in danger now, <strong>call 112</strong> (free, 24/7) or go to the nearest emergency department. You can also call us: <a href="tel:+995511440099">+995 511 44 00 99</a> (Mon–Sat 10:00–19:00).',
     },
     ru: {
@@ -356,9 +358,10 @@
       answerAll: 'Пожалуйста, ответьте на все вопросы.',
       sent:      '✓ Результаты успешно отправлены. Мы свяжемся с вами.',
       sendFail:  'Не удалось отправить. Пожалуйста, свяжитесь с нами напрямую.',
-      consent:   'Я согласен(на), чтобы мои ответы и контактные данные были переданы NPMC для связи со мной. <a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>',
+      consent:   'Я согласен(на), чтобы мои ответы и контактные данные были переданы NPMC для связи со мной. <a href="privacy-ru.html" target="_blank" rel="noopener">Политика конфиденциальности</a>',
       consentHint: 'Если не отмечать — результат вы всё равно увидите, но ничего не будет отправлено и заполнять данные не нужно.',
       notSent:   'Этот результат видите только вы — ничего не отправлено. Если хотите, чтобы мы связались с вами, позвоните: +995 511 44 00 99.',
+      phq9Item9: { level: 'Важно поговорить со специалистом', band: 'orange', desc: 'Ваши ответы показывают, что сейчас важно поговорить со специалистом — пожалуйста, свяжитесь с нами сегодня.', cta: 'Позвоните нам: +995 511 44 00 99. Мы выслушаем вас и вместе определим следующий шаг.' },
       crisis:    '<strong>⚠️ Вы отметили мысли о причинении себе вреда.</strong> Это важно — не оставайтесь с этими мыслями наедине. Если вы в опасности сейчас, <strong>звоните 112</strong> (бесплатно, 24/7) или обратитесь в ближайшее отделение неотложной помощи. Вы также можете позвонить нам: <a href="tel:+995511440099">+995 511 44 00 99</a> (пн–сб 10:00–19:00).',
     },
   };
@@ -375,6 +378,17 @@
 
   function getMsg() {
     return MSG[getLang()] || MSG.ka;
+  }
+
+  /* Highest possible total — values may be descending (CBI is 4..0). */
+  function maxScoreOf(t) {
+    return Math.max(...t.values) * t.questions.length;
+  }
+
+  /* Any answer above 0 on PHQ-9 item 9 replaces the band text, whatever the total. */
+  function scoreOf(testKey, t, total, raw) {
+    if (testKey === 'phq9' && raw[8] > 0) return getMsg().phq9Item9;
+    return t.score(total, raw);
   }
 
   /* ── DOM Refs ────────────────────────────────────────────── */
@@ -487,8 +501,8 @@
   function showResult(testKey, raw) {
     const t = getTests()[testKey];
     const total = raw.reduce((s, v) => s + v, 0);
-    const res = t.score(total, raw);
-    const maxScore = t.values[t.values.length - 1] * t.questions.length;
+    const res = scoreOf(testKey, t, total, raw);
+    const maxScore = maxScoreOf(t);
 
     resultEl.className = `scr-result scr-result--${res.band}`;
     resultEl.innerHTML = `
@@ -535,7 +549,7 @@
 
     const t = getTests()[activeTest];
     const total = raw.reduce((s, v) => s + v, 0);
-    const res = t.score(total, raw);
+    const res = scoreOf(activeTest, t, total, raw);
     const payload = {
       test:    t.name,
       name:    `${info.name} ${info.surname}`,
@@ -544,7 +558,7 @@
       score:   total,
       urgent:  activeTest === 'phq9' && raw[8] > 0 ? '⚠️ სასწრაფო: PHQ-9 მე-9 კითხვა (თვითდაზიანების აზრები) — დაუკავშირდით დღესვე' : '',
       level:   res.level,
-      answers: raw.map((v, i) => `${i + 1}. ${t.questions[i]}: ${t.options[v] || v}`).join('\n'),
+      answers: raw.map((v, i) => `${i + 1}. ${t.questions[i]}: ${t.options[t.values.indexOf(v)] || v}`).join('\n'),
     };
 
     // Two copies: the clinic system's list of numbers to call ("დაფიქსირებული ნომრები"),
@@ -553,7 +567,7 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        consent: true, test: activeTest, score: total, max: t.values[t.values.length - 1] * t.questions.length,
+        consent: true, test: activeTest, score: total, max: maxScoreOf(t),
         level: res.level, urgent: activeTest === 'phq9' && raw[8] > 0,
         name: info.name, surname: info.surname, phone: info.phone, email: info.email,
       }),
