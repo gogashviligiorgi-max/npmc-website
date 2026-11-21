@@ -41,7 +41,7 @@
       stats: {
         s1: 'წლიანი გამოცდილება',
         s2: 'მკურნალობა თქვენი ტვინის რუკით',
-        s3: 'დაშვებული TMS',
+        s3: 'TMS — დეპრესია და OCD',
         s4: 'ნემსისა და ნარკოზის გარეშე',
       },
 
@@ -245,7 +245,7 @@
         q2q: 'რამდენ ხანს გრძელდება მთელი კურსი?',
         q2a: 'QEEG დიაგნოსტიკა — 1 ვიზიტი (მონაცემების აღება). მონაცემების დამუშავება — 3 დღე (ანალიზი აშშ-ის ლაბორატორიაში). თერაპიული კურსი — 2–4 კვირა, 10 ან 20 ინტენსიური სესია, კვირაში 5 დღე.',
         q3q: 'TMS-ს გვერდითი ეფექტები აქვს?',
-        q3a: 'TMS (ტრანსკრანიული მაგნიტური სტიმულაცია) არის FDA-ს მიერ დაშვებული, მაღალი უსაფრთხოების პროფილის მქონე თერაპია. ლოკალური შეგრძნებები: ზოგიერთ პაციენტს სესიის მიმდინარეობისას შეიძლება ჰქონდეს მსუბუქი ჩხვლეტის ან „კაკუნის" შეგრძნება სკალპზე — ეს ნორმალურია და ქრება. TMS არ შედის სისხლის მიმოქცევაში, არ საჭიროებს ანესთეზიას, სერიოზული გვერდითი ეფექტები ძალზე იშვიათია. FDA-ს მიერ დაშვებული ✅ სისტემური გვერდითი ეფექტები: არ გააჩნია ✅ აღდგენითი პერიოდი: საჭირო არ არის ✅',
+        q3a: 'TMS (ტრანსკრანიული მაგნიტური სტიმულაცია) არის მაღალი უსაფრთხოების პროფილის მქონე თერაპია; FDA-ს მიერ დაშვებულია დეპრესიისა (2008) და OCD-ის (2018) სამკურნალოდ. ლოკალური შეგრძნებები: ზოგიერთ პაციენტს სესიის მიმდინარეობისას შეიძლება ჰქონდეს მსუბუქი ჩხვლეტის ან „კაკუნის" შეგრძნება სკალპზე — ეს ნორმალურია და ქრება. TMS არ შედის სისხლის მიმოქცევაში, არ საჭიროებს ანესთეზიას, სერიოზული გვერდითი ეფექტები ძალზე იშვიათია. FDA: დეპრესია (2008), OCD (2018) ✅ სისტემური გვერდითი ეფექტები: არ გააჩნია ✅ აღდგენითი პერიოდი: საჭირო არ არის ✅',
         q4q: 'არის თუ არა შედეგი გარანტირებული?',
         q4a: 'მკურნალობის შედეგი ყოველთვის ინდივიდუალურია. მიუხედავად ამისა, ჩვენ ვიყენებთ მხოლოდ მეცნიერულად დადასტურებულ მეთოდებს (TMS, ნეიროფიდბექი). თითოეული პაციენტის გეგმა იქმნება QEEG მონაცემების საფუძველზე, ხოლო პროგრესს ობიექტურად ვზომავთ ყოველ სესიაზე. ჩვენი პაციენტების უდიდესი უმრავლესობა აღნიშნავს მნიშვნელოვან და მდგრად გაუმჯობესებას.',
         q5q: 'ვისთვის არ არის რეკომენდებული მკურნალობის ეს მეთოდი? (უკუჩვენებები)',
@@ -364,7 +364,7 @@
       stats: {
         s1: 'Years of Experience',
         s2: 'Treatment built on your brain map',
-        s3: 'FDA-Cleared TMS',
+        s3: 'TMS — depression & OCD',
         s4: 'No needles, no anesthesia',
       },
 
@@ -568,7 +568,7 @@
         q2q: 'How long does the full course last?',
         q2a: 'QEEG diagnostics — 1 visit (recording). Data processing — 3 days (analysis at a US laboratory). Treatment course — 2–4 weeks: 10 or 20 intensive sessions, 5 days a week.',
         q3q: 'Does TMS have side effects?',
-        q3a: 'TMS is an FDA-cleared, highly safe procedure. Some patients may feel a local scalp sensation or mild discomfort during the session — this is normal and passes. Serious side effects are very rare.',
+        q3a: 'TMS is a procedure with a high safety profile, FDA-cleared for depression (2008) and OCD (2018). Some patients may feel a local scalp sensation or mild discomfort during the session — this is normal and passes. Serious side effects are very rare.',
         q4q: 'Are results guaranteed?',
         q4a: 'Every individual is different, so results vary. The vast majority of our patients report significant improvement. The effectiveness of these methods is scientifically established. We measure progress at every session.',
         q5q: 'Who is this method not suitable for?',
@@ -690,7 +690,6 @@
           badges: [
             'FDA: Depression (2008)',
             'FDA: OCD (2018)',
-            'FDA: Anxious Depression (2021)',
             '1,000+ studies on PubMed',
           ],
           cards: [
@@ -747,7 +746,7 @@
           'Treatment-resistant patients: when standard treatment is not producing the desired results.',
           'ADHD: when seeking differential diagnosis or an alternative to pharmacotherapy.',
           'Depression: TMS (Transcranial Magnetic Stimulation) as an augmentation or alternative therapy.',
-          'OCD (Obsessive-Compulsive Disorder): TMS therapy, officially FDA-cleared.',
+          'OCD (Obsessive-Compulsive Disorder): TMS therapy, FDA-cleared for OCD (2018).',
           'PTSD: an effective combination of neurofeedback and EMDR therapy.',
           'Unclear clinical picture: when the patient presents with marked symptoms yet standard clinical tests are within normal range.',
           'Reducing pharmacological burden: when the patient\'s goal is to minimise or discontinue medication.',
@@ -913,7 +912,7 @@
       stats: {
         s1: 'Лет опыта',
         s2: 'Лечение по карте вашего мозга',
-        s3: 'ТМС, разрешённый FDA',
+        s3: 'ТМС — депрессия и ОКР',
         s4: 'Без игл и наркоза',
       },
 
@@ -1117,7 +1116,7 @@
         q2q: 'Сколько длится весь курс?',
         q2a: 'QEEG-диагностика — 1 визит (запись). Обработка данных — 3 дня (анализ в лаборатории в США). Курс лечения — 2–4 недели: 10 или 20 интенсивных сеансов, 5 дней в неделю.',
         q3q: 'Есть ли у ТМС побочные эффекты?',
-        q3a: 'ТМС — разрешённая FDA процедура с высоким профилем безопасности. У некоторых пациентов во время сеанса может возникать локальное ощущение на коже головы или лёгкий дискомфорт — это нормально и проходит. Серьёзные побочные эффекты крайне редки.',
+        q3a: 'ТМС — процедура с высоким профилем безопасности; разрешён FDA для лечения депрессии (2008) и ОКР (2018). У некоторых пациентов во время сеанса может возникать локальное ощущение на коже головы или лёгкий дискомфорт — это нормально и проходит. Серьёзные побочные эффекты крайне редки.',
         q4q: 'Гарантирован ли результат?',
         q4a: 'Каждый человек индивидуален, поэтому результаты различаются. Подавляющее большинство наших пациентов отмечают значительное улучшение. Эффективность этих методов научно подтверждена. Мы измеряем прогресс на каждом сеансе.',
         q5q: 'Кому этот метод не подходит?',
@@ -1239,7 +1238,6 @@
           badges: [
             'FDA: депрессия (2008)',
             'FDA: ОКР (2018)',
-            'FDA: тревожная депрессия (2021)',
             '1 000+ исследований в PubMed',
           ],
           cards: [
@@ -1296,7 +1294,7 @@
           'Пациенты, резистентные к лечению: когда стандартная терапия не даёт желаемых результатов.',
           'СДВГ: при поиске дифференциальной диагностики или альтернативы фармакотерапии.',
           'Депрессия: ТМС (транскраниальная магнитная стимуляция) как аугментация или альтернативная терапия.',
-          'ОКР (обсессивно-компульсивное расстройство): ТМС-терапия, официально разрешённая FDA.',
+          'ОКР (обсессивно-компульсивное расстройство): ТМС-терапия, разрешённая FDA для лечения ОКР (2018).',
           'ПТСР: эффективное сочетание нейробиоуправления и EMDR-терапии.',
           'Неясная клиническая картина: когда у пациента выраженные симптомы, но стандартные клинические тесты в пределах нормы.',
           'Снижение фармакологической нагрузки: когда цель пациента — минимизировать или отменить медикаменты.',

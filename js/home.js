@@ -29,7 +29,7 @@
         ['მკურნალობის კურსი', '10–20 სესია, პროგრესის რეგულარული გაზომვით.'],
       ],
       cond: {
-        depression: ['დეპრესია', 'დაქვეითებული განწყობა, ენერგიისა და ინტერესის დაკარგვა. QEEG გვიჩვენებს, რა ხდება ტვინში, და მკურნალობას ამაზე ვაგებთ.', ['TMS — FDA-ს მიერ დაშვებული', 'ნეიროფიდბექი', 'ფსიქოთერაპია']],
+        depression: ['დეპრესია', 'დაქვეითებული განწყობა, ენერგიისა და ინტერესის დაკარგვა. QEEG გვიჩვენებს, რა ხდება ტვინში, და მკურნალობას ამაზე ვაგებთ.', ['TMS — FDA-ს მიერ დაშვებული (2008)', 'ნეიროფიდბექი', 'ფსიქოთერაპია']],
         anxiety: ['შფოთვა', 'მუდმივი დაძაბულობა, ნერვიულობა, სხეულის სიმპტომები. ტვინს ვასწავლით, უფრო მშვიდ რეჟიმში იმუშაოს.', ['ნეიროფიდბექი', 'ფსიქოთერაპია', 'TMS (კვლევებზე დაყრდნობით)']],
         adhd: ['ADHD', 'ყურადღების გაფანტულობა, იმპულსურობა, ჰიპერაქტივობა — ბავშვებსა და მოზრდილებში. ნეიროფიდბექი 6 წლიდან.', ['QEEG დიაგნოსტიკა', 'ნეიროფიდბექი', 'ფსიქოთერაპია']],
         panic: ['პანიკური შეტევები', 'მოულოდნელი შიში, აჩქარებული გულისცემა, ჰაერის უკმარისობა. ვამშვიდებთ ნერვული სისტემის „განგაშის“ რეჟიმს.', ['ნეიროფიდბექი', 'ფსიქოთერაპია', 'TMS (კვლევებზე დაყრდნობით)']],
@@ -65,7 +65,7 @@
         ['Treatment course', '10–20 sessions, with progress measured regularly.'],
       ],
       cond: {
-        depression: ['Depression', 'Low mood, loss of energy and interest. QEEG shows what is happening in the brain, and we build treatment on it.', ['TMS — FDA-cleared', 'Neurofeedback', 'Psychotherapy']],
+        depression: ['Depression', 'Low mood, loss of energy and interest. QEEG shows what is happening in the brain, and we build treatment on it.', ['TMS — FDA-cleared (2008)', 'Neurofeedback', 'Psychotherapy']],
         anxiety: ['Anxiety', 'Constant tension, worry, physical symptoms. We train the brain to work in a calmer mode.', ['Neurofeedback', 'Psychotherapy', 'TMS (research-based)']],
         adhd: ['ADHD', 'Distractibility, impulsivity, hyperactivity — in children and adults. Neurofeedback from age 6.', ['QEEG diagnostics', 'Neurofeedback', 'Psychotherapy']],
         panic: ['Panic attacks', 'Sudden fear, racing heart, shortness of breath. We calm the nervous system’s “alarm” mode.', ['Neurofeedback', 'Psychotherapy', 'TMS (research-based)']],
@@ -101,7 +101,7 @@
         ['Курс лечения', '10–20 сеансов с регулярной оценкой прогресса.'],
       ],
       cond: {
-        depression: ['Депрессия', 'Сниженное настроение, потеря энергии и интереса. QEEG показывает, что происходит в мозге, и на этом мы строим лечение.', ['ТМС — разрешено FDA', 'Нейробиоуправление', 'Психотерапия']],
+        depression: ['Депрессия', 'Сниженное настроение, потеря энергии и интереса. QEEG показывает, что происходит в мозге, и на этом мы строим лечение.', ['ТМС — разрешено FDA (2008)', 'Нейробиоуправление', 'Психотерапия']],
         anxiety: ['Тревога', 'Постоянное напряжение, беспокойство, телесные симптомы. Учим мозг работать в более спокойном режиме.', ['Нейробиоуправление', 'Психотерапия', 'ТМС (по данным исследований)']],
         adhd: ['СДВГ', 'Рассеянность, импульсивность, гиперактивность — у детей и взрослых. Нейробиоуправление с 6 лет.', ['QEEG-диагностика', 'Нейробиоуправление', 'Психотерапия']],
         panic: ['Панические атаки', 'Внезапный страх, учащённое сердцебиение, нехватка воздуха. Успокаиваем «тревожный» режим нервной системы.', ['Нейробиоуправление', 'Психотерапия', 'ТМС (по данным исследований)']],

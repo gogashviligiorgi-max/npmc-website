@@ -301,7 +301,7 @@ const conditionData = {
       { name: 'Beta', hz: '13–30 Hz', status: 'low', desc: 'დაბალი აქტივობა, რაც განაპირობებს ენერგიისა და მოტივაციის დეფიციტს' },
       { name: 'Delta', hz: '0.5–4 Hz', status: 'normal', desc: 'ძირითადად ნორმაშია, თუ ადგილი არ აქვს ძილის მძიმე, ორგანულ დარღვევებს' }
     ],
-    treatment: 'TMS — FDA-ის მიერ დაშვებული მეთოდი, რომელიც ეფექტურად ებრძვის მედიკამენტ-რეზისტენტულ დეპრესიას. ვახდენთ მარცხენა DLPFC-ის (დორსოლატერალური პრეფრონტალური ქერქის) სტიმულაციას ალფა-ასიმეტრიის გამოსასწორებლად. QEEG-ზე მორგებული პროტოკოლი + ნეიროფიდბექი + მიზნობრივი ფსიქოთერაპია — სინერგია, რომელიც მოქმედებს იქ, სადაც სხვა მეთოდები უძლური აღმოჩნდა.'
+    treatment: 'TMS — FDA-ს მიერ დეპრესიის სამკურნალოდ დაშვებული მეთოდი (2008), რომელიც ეფექტურად ებრძვის მედიკამენტ-რეზისტენტულ დეპრესიას. ვახდენთ მარცხენა DLPFC-ის (დორსოლატერალური პრეფრონტალური ქერქის) სტიმულაციას ალფა-ასიმეტრიის გამოსასწორებლად. QEEG-ზე მორგებული პროტოკოლი + ნეიროფიდბექი + მიზნობრივი ფსიქოთერაპია — სინერგია, რომელიც მოქმედებს იქ, სადაც სხვა მეთოდები უძლური აღმოჩნდა.'
   },
   anxiety: {
     title: 'შფოთვა',
@@ -347,7 +347,7 @@ const conditionData = {
     title: 'OCD',
     subtitle: 'ობსესიურ-კომპულსიური აშლილობა',
     icon: `<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.5"/><path d="M14 20c0-3.3 2.7-6 6-6s6 2.7 6 6-2.7 6-6 6-6-2.7-6-6z" stroke="currentColor" stroke-width="1.5"/></svg>`,
-    description: 'OCD — ეს არის თავის ტვინის ფრონტო-სტრიატო-თალამური წრედის ზეაქტიურობა. აკვიატებული აზრები (ობსესიები) ტვინში ქმნის სპეციფიკურ „წრიულ" პატერნს, რომლის შეჩერებასაც პაციენტი საკუთარი ნებით ვერ ახერხებს. ტვინი თითქოს იჭედება ერთსა და იმავე ციკლში. TMS დღეისათვის OCD-ის მკურნალობის ერთ-ერთი ყველაზე კარგად შესწავლილი და FDA-ის მიერ ავტორიზებული მეთოდია.',
+    description: 'OCD — ეს არის თავის ტვინის ფრონტო-სტრიატო-თალამური წრედის ზეაქტიურობა. აკვიატებული აზრები (ობსესიები) ტვინში ქმნის სპეციფიკურ „წრიულ" პატერნს, რომლის შეჩერებასაც პაციენტი საკუთარი ნებით ვერ ახერხებს. ტვინი თითქოს იჭედება ერთსა და იმავე ციკლში. TMS დღეისათვის OCD-ის მკურნალობის ერთ-ერთი ყველაზე კარგად შესწავლილი და FDA-ს მიერ OCD-ის სამკურნალოდ დაშვებული (2018) მეთოდია.',
     symptoms: [
       'განმეორებადი, უკონტროლო აკვიატებული აზრები (ობსესიები)',
       'იძულებითი ქმედებები ან რიტუალები (კომპულსიები)',
@@ -361,7 +361,7 @@ const conditionData = {
       { name: 'Alpha', hz: '8–12 Hz', status: 'low', desc: 'სიმშვიდის დეფიციტი; პაციენტს უჭირს აზრების „გაშვება" და გადართვა' },
       { name: 'Gamma', hz: '30–100 Hz', status: 'high', desc: 'ჰიპერ-სინქრონია: ბაზალური განგლიებისა და ფრონტალური ქსელის ზედმეტი აქტივობა' }
     ],
-    treatment: 'TMS (FDA-ავტორიზებული) — SMA (Supplementary Motor Area) ზონის სტიმულაციით ვამცირებთ კომპულსიურ ქცევებსა და რიტუალების შესრულების მოთხოვნილებას. ნეიროფიდბექი — ალფა-ტალღების გაძლიერება, ტვინს ვეხმარებით აკვიატებული აზრებისგან გათავისუფლებაში. QEEG კავშირის ანალიზი — ტვინის უბნებს შორის სინქრონიის ზუსტი შეფასება, სტიმულაციის წერტილები სანტიმეტრის სიზუსტით.'
+    treatment: 'TMS (FDA-ს მიერ დაშვებულია OCD-ის სამკურნალოდ, 2018) — SMA (Supplementary Motor Area) ზონის სტიმულაციით ვამცირებთ კომპულსიურ ქცევებსა და რიტუალების შესრულების მოთხოვნილებას. ნეიროფიდბექი — ალფა-ტალღების გაძლიერება, ტვინს ვეხმარებით აკვიატებული აზრებისგან გათავისუფლებაში. QEEG კავშირის ანალიზი — ტვინის უბნებს შორის სინქრონიის ზუსტი შეფასება, სტიმულაციის წერტილები სანტიმეტრის სიზუსტით.'
   },
   sleep: {
     title: 'ძილის პრობლემები',
@@ -453,7 +453,7 @@ const conditionData_en = {
       { name: 'Beta', hz: '13–30 Hz', status: 'low', desc: 'Reduced activity, contributing to a deficit in energy and motivation' },
       { name: 'Delta', hz: '0.5–4 Hz', status: 'normal', desc: 'Generally within normal limits, unless severe organic sleep disturbances are present' }
     ],
-    treatment: 'TMS — an FDA-cleared method that effectively targets treatment-resistant depression. We stimulate the left DLPFC (dorsolateral prefrontal cortex) to correct alpha asymmetry. QEEG-guided protocol + Neurofeedback + targeted psychotherapy — a synergistic approach that works where other methods have failed.'
+    treatment: 'TMS — a method FDA-cleared for depression (2008) that effectively targets treatment-resistant depression. We stimulate the left DLPFC (dorsolateral prefrontal cortex) to correct alpha asymmetry. QEEG-guided protocol + Neurofeedback + targeted psychotherapy — a synergistic approach that works where other methods have failed.'
   },
   anxiety: {
     title: 'Anxiety',
@@ -499,7 +499,7 @@ const conditionData_en = {
     title: 'OCD',
     subtitle: 'Obsessive-Compulsive Disorder',
     icon: conditionData.ocd.icon,
-    description: 'OCD is characterized by hyperactivity within the brain\'s fronto-striato-thalamic circuit. Obsessive thoughts create a specific "looping" pattern in the brain that the patient cannot interrupt by will alone — the brain becomes trapped in the same repeating cycle. TMS is currently one of the most well-studied and FDA-authorized treatment methods for OCD.',
+    description: 'OCD is characterized by hyperactivity within the brain\'s fronto-striato-thalamic circuit. Obsessive thoughts create a specific "looping" pattern in the brain that the patient cannot interrupt by will alone — the brain becomes trapped in the same repeating cycle. TMS is currently one of the most well-studied treatment methods for OCD, FDA-cleared for OCD in 2018.',
     symptoms: [
       'Repetitive, uncontrollable intrusive thoughts (obsessions)',
       'Compulsive behaviors or rituals (compulsions)',
@@ -513,7 +513,7 @@ const conditionData_en = {
       { name: 'Alpha', hz: '8–12 Hz', status: 'low', desc: 'Deficit of calm; patients struggle to "release" thoughts and shift attention' },
       { name: 'Gamma', hz: '30–100 Hz', status: 'high', desc: 'Hypersynchrony: excess activity in basal ganglia and frontal networks' }
     ],
-    treatment: 'TMS (FDA-authorized) — stimulation of the SMA (Supplementary Motor Area) reduces compulsive behaviors and the urge to perform rituals. Neurofeedback — alpha enhancement helps the brain gain freedom from intrusive thoughts. QEEG connectivity analysis — precise mapping of inter-regional synchrony, with stimulation targets determined to millimeter accuracy.'
+    treatment: 'TMS (FDA-cleared for OCD, 2018) — stimulation of the SMA (Supplementary Motor Area) reduces compulsive behaviors and the urge to perform rituals. Neurofeedback — alpha enhancement helps the brain gain freedom from intrusive thoughts. QEEG connectivity analysis — precise mapping of inter-regional synchrony, with stimulation targets determined to millimeter accuracy.'
   },
   sleep: {
     title: 'Sleep Problems',
@@ -617,7 +617,7 @@ const conditionData_ru = {
       { name: 'Beta', hz: '13–30 Гц', status: 'low', desc: 'Сниженная активность, способствующая дефициту энергии и мотивации' },
       { name: 'Delta', hz: '0.5–4 Гц', status: 'normal', desc: 'Как правило, в пределах нормы, если нет тяжёлых органических нарушений сна' }
     ],
-    treatment: 'ТМС — разрешённый FDA метод, эффективно воздействующий на резистентную к лечению депрессию. Мы стимулируем левый DLPFC (дорсолатеральная префронтальная кора), чтобы скорректировать альфа-асимметрию. Протокол под контролем QEEG + нейробиоуправление + целенаправленная психотерапия — синергетический подход, который работает там, где другие методы не справились.'
+    treatment: 'ТМС — метод, разрешённый FDA для лечения депрессии (2008), эффективно воздействующий на резистентную к лечению депрессию. Мы стимулируем левый DLPFC (дорсолатеральная префронтальная кора), чтобы скорректировать альфа-асимметрию. Протокол под контролем QEEG + нейробиоуправление + целенаправленная психотерапия — синергетический подход, который работает там, где другие методы не справились.'
   },
   anxiety: {
     title: 'Тревога',
@@ -663,7 +663,7 @@ const conditionData_ru = {
     title: 'ОКР',
     subtitle: 'Обсессивно-компульсивное расстройство',
     icon: conditionData.ocd.icon,
-    description: 'ОКР характеризуется гиперактивностью фронто-стриато-таламического контура мозга. Навязчивые мысли создают специфический паттерн «зацикливания» в мозге, который пациент не может прервать одной лишь волей — мозг оказывается в ловушке одного и того же повторяющегося цикла. ТМС сегодня — один из наиболее изученных и разрешённых FDA методов лечения ОКР.',
+    description: 'ОКР характеризуется гиперактивностью фронто-стриато-таламического контура мозга. Навязчивые мысли создают специфический паттерн «зацикливания» в мозге, который пациент не может прервать одной лишь волей — мозг оказывается в ловушке одного и того же повторяющегося цикла. ТМС сегодня — один из наиболее изученных методов лечения ОКР; разрешён FDA для лечения ОКР в 2018 году.',
     symptoms: [
       'Повторяющиеся, неконтролируемые навязчивые мысли (обсессии)',
       'Компульсивное поведение или ритуалы (компульсии)',
@@ -677,7 +677,7 @@ const conditionData_ru = {
       { name: 'Alpha', hz: '8–12 Гц', status: 'low', desc: 'Дефицит спокойствия; пациентам трудно «отпускать» мысли и переключать внимание' },
       { name: 'Gamma', hz: '30–100 Гц', status: 'high', desc: 'Гиперсинхрония: избыток активности в базальных ганглиях и лобных сетях' }
     ],
-    treatment: 'ТМС (разрешено FDA) — стимуляция SMA (дополнительная моторная область) снижает компульсивное поведение и стремление выполнять ритуалы. Нейробиоуправление — усиление альфа помогает мозгу обрести свободу от навязчивых мыслей. Анализ когерентности QEEG — точное картирование межрегиональной синхронности с определением мишеней стимуляции с миллиметровой точностью.'
+    treatment: 'ТМС (разрешено FDA для лечения ОКР, 2018) — стимуляция SMA (дополнительная моторная область) снижает компульсивное поведение и стремление выполнять ритуалы. Нейробиоуправление — усиление альфа помогает мозгу обрести свободу от навязчивых мыслей. Анализ когерентности QEEG — точное картирование межрегиональной синхронности с определением мишеней стимуляции с миллиметровой точностью.'
   },
   sleep: {
     title: 'Проблемы со сном',
