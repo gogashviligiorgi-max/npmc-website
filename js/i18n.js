@@ -321,8 +321,10 @@
         inf2:    'დიაგნოზები',
         inf3:    'სპეციალისტებს',
         contactH:'კონტაქტი',
-        copy:    '© 2025 NPMC — ნეიროფსიქომოდულაციის ცენტრი. ყველა უფლება დაცულია.',
+        copy:    '© 2026 NPMC — ნეიროფსიქომოდულაციის ცენტრი. ყველა უფლება დაცულია.',
         copy2:   'ყველა სამედიცინო პროცედურა ლიცენზირებული სპეციალისტების მიერ',
+        privHref: 'privacy.html',
+        privText: 'კონფიდენციალურობის პოლიტიკა',
       },
     },
 
@@ -642,8 +644,10 @@
         inf2:    'Conditions',
         inf3:    'For Specialists',
         contactH:'Contact',
-        copy:    '© 2025 NPMC — Neuropsychomodulation Centre. All rights reserved.',
+        copy:    '© 2026 NPMC — Neuropsychomodulation Centre. All rights reserved.',
         copy2:   'All medical procedures performed by licensed specialists',
+        privHref: 'privacy-en.html',
+        privText: 'Privacy policy',
       },
 
       /* ── Methods panel full content ── */
@@ -1188,8 +1192,10 @@
         inf2:    'Диагнозы',
         inf3:    'Специалистам',
         contactH:'Контакт',
-        copy:    '© 2025 NPMC — Центр нейропсихомодуляции. Все права защищены.',
+        copy:    '© 2026 NPMC — Центр нейропсихомодуляции. Все права защищены.',
         copy2:   'Все медицинские процедуры проводятся лицензированными специалистами',
+        privHref: 'privacy-ru.html',
+        privText: 'Политика конфиденциальности',
       },
 
       /* ── Methods panel full content ── */
@@ -1893,7 +1899,8 @@
       }
       txt(footer.querySelector('.footer__contact h4'), t.footer.contactH);
       const botP = footer.querySelectorAll('.footer__bottom p');
-      txt(botP[0], t.footer.copy);
+      // keep the privacy link that sits after the copyright line
+      htm(botP[0], t.footer.copy + ' · <a href="' + t.footer.privHref + '">' + t.footer.privText + '</a>');
       txt(botP[1], t.footer.copy2);
     }
 

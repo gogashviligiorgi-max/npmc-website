@@ -11,8 +11,8 @@
     waTip:    { ka: 'WhatsApp-ზე დაწერე', en: 'Write on WhatsApp', ru: 'Написать в WhatsApp' },
     formNote: {
       ka: 'გაგზავნისას გაიხსნება WhatsApp. <a href="privacy.html" target="_blank" rel="noopener">კონფიდენციალურობის პოლიტიკა</a>',
-      en: 'Sending opens WhatsApp. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a>',
-      ru: 'При отправке откроется WhatsApp. <a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>',
+      en: 'Sending opens WhatsApp. <a href="privacy-en.html" target="_blank" rel="noopener">Privacy policy</a>',
+      ru: 'При отправке откроется WhatsApp. <a href="privacy-ru.html" target="_blank" rel="noopener">Политика конфиденциальности</a>',
     },
   };
   function lang() {

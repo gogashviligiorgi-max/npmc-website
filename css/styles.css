@@ -3206,5 +3206,10 @@ img, canvas, svg, video {
   .wa-float { bottom: 82px; right: 16px; }
 }
 
+/* Page heading that is the page's <h1> but keeps the section-title (h2) size */
+h1.section-title--page { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+@media (max-width: 768px) { h1.section-title--page { font-size: 1.7rem; } }
+@media (max-width: 380px) { h1.section-title--page { font-size: 1.45rem; } }
+
 /* Blog index cards: hover lift (was inline onmouseover) */
 .blog-card-lift:hover { transform: translateY(-4px); }

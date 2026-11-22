@@ -24,7 +24,7 @@
       hello: 'Hello! 👋 I am the NPMC assistant. Ask about our methods, booking or the clinic — or leave your phone number and a specialist will call you.',
       quick: ['What services do you offer?', 'How do I book?', 'Where are you located?'],
       placeholder: 'Write a message…', send: 'Send', open: 'Chat', close: 'Close',
-      note: 'Automated assistant · no medical advice · by sharing your number you agree that we contact you. <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a>',
+      note: 'Automated assistant · no medical advice · by sharing your number you agree that we contact you. <a href="/privacy-en.html" target="_blank" rel="noopener">Privacy</a>',
       error: 'Could not connect. Please try again or call: +995 511 44 00 99',
       newChat: 'New chat',
     },
@@ -33,7 +33,7 @@
       hello: 'Здравствуйте! 👋 Я ассистент NPMC. Спросите о методах, записи или клинике — или оставьте номер, и специалист вам перезвонит.',
       quick: ['Какие у вас услуги?', 'Как записаться?', 'Где вы находитесь?'],
       placeholder: 'Напишите сообщение…', send: 'Отправить', open: 'Чат', close: 'Закрыть',
-      note: 'Автоматический ассистент · не даёт медицинских советов · оставляя номер, вы соглашаетесь, чтобы мы связались с вами. <a href="/privacy.html" target="_blank" rel="noopener">Конфиденциальность</a>',
+      note: 'Автоматический ассистент · не даёт медицинских советов · оставляя номер, вы соглашаетесь, чтобы мы связались с вами. <a href="/privacy-ru.html" target="_blank" rel="noopener">Конфиденциальность</a>',
       error: 'Не удалось подключиться. Попробуйте ещё раз или позвоните: +995 511 44 00 99',
       newChat: 'Новый чат',
     },
@@ -68,14 +68,37 @@
     return Array.from(a, (b) => b.toString(16).padStart(2, '0')).join('');
   }
 
-  // Bot text → safe HTML with clickable phone and site links.
+  // Bot text → safe HTML with clickable phone numbers, e-mails and npmc.ge links (incl. app.npmc.ge).
+  // Matching runs on the raw text, so "&" in a URL is kept and every piece is escaped exactly once.
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // 1: Georgian phone (+995 and exactly 9 digits) · 2: e-mail · 3: npmc.ge URL
+  const LINK_RE = /(\+995(?:[\s-]?\d){9}(?!\d))|([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|((?:https?:\/\/)?(?:[a-z0-9-]+\.)*npmc\.ge(?![\w-]|\.[a-z])(?:\/[^\s<>"']*)?)/gi;
+
+  function linkHtml(m, shown) {
+    if (m[1]) return '<a href="tel:' + shown.replace(/[^\d+]/g, '') + '">' + esc(shown) + '</a>';
+    if (m[2]) return '<a href="mailto:' + esc(shown) + '">' + esc(shown) + '</a>';
+    const href = /^https?:\/\//i.test(shown) ? shown : 'https://' + shown;
+    return '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(shown) + '</a>';
+  }
+
   function format(text) {
-    const esc = String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    return esc
-      .replace(/(\+995[\d\s]{9,14}\d)/g, (m) => '<a href="tel:' + m.replace(/\s/g, '') + '">' + m + '</a>')
-      .replace(/\b((?:https?:\/\/)?(?:www\.)?npmc\.ge(?:\/[\w\-./#?=&]*)?)/g, (m) => '<a href="' + (m.startsWith('http') ? m : 'https://' + m) + '" target="_blank" rel="noopener">' + m + '</a>')
-      .replace(/\b(info@npmc\.ge)\b/g, '<a href="mailto:$1">$1</a>')
-      .replace(/\n/g, '<br>');
+    const src = String(text);
+    let out = '';
+    let last = 0;
+    let m;
+    LINK_RE.lastIndex = 0;
+    while ((m = LINK_RE.exec(src)) !== null) {
+      let shown = m[0];
+      let tail = '';
+      if (m[3] && /[\w@.-]/.test(src.charAt(m.index - 1))) continue;   // inside a longer word, not a link
+      if (m[3]) {
+        const trail = shown.match(/[.,;:!?)\]]+$/);                    // sentence punctuation after a URL
+        if (trail) { tail = trail[0]; shown = shown.slice(0, -tail.length); }
+      }
+      out += esc(src.slice(last, m.index)) + linkHtml(m, shown) + esc(tail);
+      last = m.index + m[0].length;
+    }
+    return (out + esc(src.slice(last))).replace(/\n/g, '<br>');
   }
 
   let state = load();
