@@ -29,7 +29,7 @@
         'სუიციდური ფიქრები: ფიქრი იმაზე, რომ სიკვდილი სჯობს, ან საკუთარი თავისთვის ზიანის მიყენების სურვილი.',
       ],
       score(total) {
-        if (total <= 4)  return { level: 'მინიმალური ან არ ფიქსირდება',      band: 'green',  desc: 'დეპრესიის სიმპტომები პრაქტიკულად არ ფიქსირდება. კარგი ნიშანია — გააგრძელეთ ჯანსაღი ცხოვრების წესი.', cta: 'გირჩევთ პრევენციულ QEEG Brain Check-ს თქვენი ტვინის ფუნქციური პოტენციალის შესაფასებლად.' };
+        if (total <= 4)  return { level: 'მინიმალური ან არ ფიქსირდება',      band: 'green',  desc: 'დეპრესიის სიმპტომები პრაქტიკულად არ ფიქსირდება. კარგი ნიშანია — გააგრძელეთ ჯანსაღი ცხოვრების წესი.', cta: 'გირჩევთ პრევენციულ QEEG კვლევას თქვენი ტვინის ფუნქციური პოტენციალის შესაფასებლად.' };
         if (total <= 9)  return { level: 'მსუბუქი დეპრესია',                 band: 'yellow', desc: 'მსუბუქი სიმპტომები გამოვლინდა. მდგომარეობა სამართავია, თუმცა გარკვეული ყურადღება სასარგებლო იქნება.', cta: 'გირჩევთ სპეციალისტთან კონსულტაციას. NPMC-ში QEEG დიაგნოსტიკა მოგაწვდის მკაფიო სურათს.' };
         if (total <= 14) return { level: 'ზომიერი დეპრესია',                 band: 'orange', desc: 'სიმპტომები შესამჩნევია და შეიძლება გავლენა ჰქონდეს ყოველდღიურ ფუნქციონირებაზე.', cta: 'სპეციალისტის კონსულტაცია მნიშვნელოვანია. NPMC გთავაზობთ QEEG + ნეიროფსიქომოდულაციის პროტოკოლს.' };
         if (total <= 19) return { level: 'საშუალო-მძიმე დეპრესია',           band: 'red',    desc: 'სიმპტომები მნიშვნელოვანია. ეს შეფასება კლინიკური გამოკვლევის საჭიროებაზე მიუთითებს.', cta: 'გთხოვთ, რაც შეიძლება სწრაფად მიმართოთ სპეციალისტს. NPMC მზადაა დაგეხმაროთ.' };
@@ -54,7 +54,7 @@
         'მოსალოდნელი საფრთხის განცდა: შიშის გრძნობა, თითქოს რაღაც საშინელება უნდა მოხდეს.',
       ],
       score(total) {
-        if (total <= 4)  return { level: 'მინიმალური შფოთვა',  band: 'green',  desc: 'შფოთვის სიმპტომები მინიმალურია. კარგი შეფასებაა.', cta: 'გირჩევთ Brain Check-ს პრევენციული მიზნებისთვის.' };
+        if (total <= 4)  return { level: 'მინიმალური შფოთვა',  band: 'green',  desc: 'შფოთვის სიმპტომები მინიმალურია. კარგი შეფასებაა.', cta: 'გირჩევთ QEEG კვლევას პრევენციული მიზნებისთვის.' };
         if (total <= 9)  return { level: 'მსუბუქი შფოთვა',     band: 'yellow', desc: 'მსუბუქი შფოთვის სიმპტომები გამოვლინდა. შეიძლება გარკვეული გავლენა ჰქონდეს ყოველდღიურ ცხოვრებაზე.', cta: 'გირჩევთ კონსულტაციას. NPMC-ში ნეიროფიდბექი შფოთვის წინააღმდეგ ეფექტური ინსტრუმენტია.' };
         if (total <= 14) return { level: 'ზომიერი შფოთვა',     band: 'orange', desc: 'შფოთვის სიმპტომები შესამჩნევია. კლინიკური შეფასება რეკომენდებულია.', cta: 'სპეციალისტის ვიზიტი მნიშვნელოვანია. NPMC გთავაზობთ QEEG + TMS + ნეიროფიდბექის პროტოკოლს.' };
         return             { level: 'მძიმე შფოთვა',            band: 'red',    desc: 'შფოთვის სიმპტომები სერიოზულია. გთხოვთ, მიმართოთ სპეციალისტს.', cta: 'გთხოვთ, დაგვიკავშირდეთ — NPMC მზადაა დაგეხმაროთ.' };
@@ -83,7 +83,7 @@
         if (positives >= 4) {
           return { level: 'ADHD სიმპტომებთან თავსებადია', band: 'orange', desc: `${positives} კითხვიდან 6-ზე დადებითი პასუხი. ეს შედეგი მაღალ თავსებადობაზე მიუთითებს ზრდასრულთა ADHD-თან.`, cta: 'QEEG დიაგნოსტიკა + ნეიროფიდბექი ADHD-ის ერთ-ერთი ყველაზე კვლევით დასაბუთებული მეთოდია. NPMC მოამზადებს ინდივიდუალურ გეგმას.' };
         }
-        return { level: 'ADHD სიმპტომები ნაკლებად გამოხატულია', band: 'green', desc: `${positives} კითხვიდან 6-ზე დადებითი პასუხი. სიმპტომები ADHD-სთვის დამახასიათებელ ზღვარს არ აღწევს.`, cta: 'თუ მაინც გაქვთ კითხვები ყურადღებასა და კონცენტრაციაზე, NPMC-ის Brain Check-ი გიპოვებს პასუხებს.' };
+        return { level: 'ADHD სიმპტომები ნაკლებად გამოხატულია', band: 'green', desc: `${positives} კითხვიდან 6-ზე დადებითი პასუხი. სიმპტომები ADHD-სთვის დამახასიათებელ ზღვარს არ აღწევს.`, cta: 'თუ მაინც გაქვთ კითხვები ყურადღებასა და კონცენტრაციაზე, NPMC-ის QEEG კვლევა დაგეხმარებათ პასუხების პოვნაში.' };
       },
     },
 
@@ -107,7 +107,7 @@
         'ენერგიის ტოტალური დეფიციტი: განცდა, რომ თქვენი "შინაგანი ბატარეა" სრულად დაიცალა და აღდგენას ვერ ახერხებთ.',
       ],
       score(total) {
-        if (total <= 10) return { level: 'გადაწვა არ ფიქსირდება',  band: 'green',  desc: 'გადაწვის სიმპტომები მინიმალურია. ენერგეტიკული ბალანსი კარგ მდგომარეობაშია.', cta: 'გირჩევთ Brain Check-ს თქვენი ტვინის ფუნქციური პოტენციალის შესაფასებლად.' };
+        if (total <= 10) return { level: 'გადაწვა არ ფიქსირდება',  band: 'green',  desc: 'გადაწვის სიმპტომები მინიმალურია. ენერგეტიკული ბალანსი კარგ მდგომარეობაშია.', cta: 'გირჩევთ QEEG კვლევას თქვენი ტვინის ფუნქციური პოტენციალის შესაფასებლად.' };
         if (total <= 20) return { level: 'მსუბუქი გადაწვა',        band: 'yellow', desc: 'ფიზიკური ან ემოციური დაღლილობის სიმპტომები გამოვლინდა. გარკვეული ყურადღება სასარგებლო იქნება.', cta: 'ნეიროფიდბექი სტრეს-რეგულაციის ეფექტური ინსტრუმენტია. NPMC მოამზადებს ინდივიდუალურ გეგმას.' };
         if (total <= 30) return { level: 'ზომიერი გადაწვა',        band: 'orange', desc: 'გადაწვის სიმპტომები მნიშვნელოვანია. ყოველდღიური ფუნქციონირება შეიძლება დაზარალდეს.', cta: 'კლინიკური შეფასება რეკომენდებულია. NPMC გთავაზობთ QEEG + TMS + ნეიროფიდბექის პროტოკოლს.' };
         return             { level: 'მძიმე გადაწვა',              band: 'red',    desc: 'გადაწვის სიმპტომები სერიოზულია. გთხოვთ, არ გადადოთ სპეციალისტის მონახულება.', cta: 'გთხოვთ, დაგვიკავშირდეთ. NPMC მზადაა დაგეხმაროთ.' };
@@ -136,7 +136,7 @@
         'Thoughts that you would be better off dead, or thoughts of hurting yourself in some way.',
       ],
       score(total) {
-        if (total <= 4)  return { level: 'Minimal or none',              band: 'green',  desc: 'Depression symptoms are practically absent. This is a good sign — continue with a healthy lifestyle.', cta: 'We recommend a preventive QEEG Brain Check to assess your brain\'s functional potential.' };
+        if (total <= 4)  return { level: 'Minimal or none',              band: 'green',  desc: 'Depression symptoms are practically absent. This is a good sign — continue with a healthy lifestyle.', cta: 'We recommend a preventive QEEG assessment to assess your brain\'s functional potential.' };
         if (total <= 9)  return { level: 'Mild depression',              band: 'yellow', desc: 'Mild symptoms were detected. The condition is manageable, but some attention would be beneficial.', cta: 'A consultation with a specialist is recommended. At NPMC, QEEG diagnostics will help you get a clear picture.' };
         if (total <= 14) return { level: 'Moderate depression',          band: 'orange', desc: 'Symptoms are noticeable and may be affecting daily functioning.', cta: 'A specialist consultation is important. NPMC offers a QEEG + Neuropsychomodulation protocol.' };
         if (total <= 19) return { level: 'Moderately severe depression', band: 'red',    desc: 'Symptoms are significant. This score indicates the need for clinical evaluation.', cta: 'Please consult a specialist as soon as possible. At NPMC, we are ready to help you.' };
@@ -161,7 +161,7 @@
         'Feeling afraid, as if something awful might happen.',
       ],
       score(total) {
-        if (total <= 4)  return { level: 'Minimal anxiety',  band: 'green',  desc: 'Anxiety symptoms are minimal. This is a good score.', cta: 'We recommend a Brain Check for preventive purposes.' };
+        if (total <= 4)  return { level: 'Minimal anxiety',  band: 'green',  desc: 'Anxiety symptoms are minimal. This is a good score.', cta: 'We recommend a QEEG assessment for preventive purposes.' };
         if (total <= 9)  return { level: 'Mild anxiety',     band: 'yellow', desc: 'Mild anxiety symptoms were detected. They may have some impact on daily life.', cta: 'We recommend a consultation. At NPMC, neurofeedback is an effective tool against anxiety.' };
         if (total <= 14) return { level: 'Moderate anxiety', band: 'orange', desc: 'Anxiety symptoms are noticeable. Clinical evaluation is recommended.', cta: 'A specialist visit is important. NPMC offers a QEEG + TMS + Neurofeedback protocol.' };
         return             { level: 'Severe anxiety',        band: 'red',    desc: 'Anxiety symptoms are serious. Please consult a specialist.', cta: 'Please contact us — NPMC is ready to help you.' };
@@ -190,7 +190,7 @@
         if (positives >= 4) {
           return { level: 'Consistent with ADHD symptoms', band: 'orange', desc: `${positives} out of 6 questions answered positively. This result indicates high consistency with adult ADHD.`, cta: 'QEEG diagnostics + neurofeedback is one of the most research-supported methods for ADHD. NPMC will prepare an individualized plan for you.' };
         }
-        return { level: 'ADHD symptoms less pronounced', band: 'green', desc: `${positives} out of 6 questions answered positively. Symptoms are below the threshold characteristic of ADHD.`, cta: 'If you still have questions about attention and focus, a Brain Check at NPMC will help you find answers.' };
+        return { level: 'ADHD symptoms less pronounced', band: 'green', desc: `${positives} out of 6 questions answered positively. Symptoms are below the threshold characteristic of ADHD.`, cta: 'If you still have questions about attention and focus, a QEEG assessment at NPMC will help you find answers.' };
       },
     },
 
@@ -214,7 +214,7 @@
         'Do you feel that your energy has been completely depleted?',
       ],
       score(total) {
-        if (total <= 10) return { level: 'No burnout detected', band: 'green',  desc: 'Burnout symptoms are minimal. Your energy balance is in good shape.', cta: 'We recommend a Brain Check to assess your brain\'s functional potential.' };
+        if (total <= 10) return { level: 'No burnout detected', band: 'green',  desc: 'Burnout symptoms are minimal. Your energy balance is in good shape.', cta: 'We recommend a QEEG assessment to evaluate your brain\'s functional potential.' };
         if (total <= 20) return { level: 'Mild burnout',        band: 'yellow', desc: 'Symptoms of physical or emotional fatigue were detected. Some attention would be beneficial.', cta: 'Neurofeedback is an effective tool for stress regulation. NPMC will prepare an individualized plan for you.' };
         if (total <= 30) return { level: 'Moderate burnout',    band: 'orange', desc: 'Burnout symptoms are significant. Daily functioning may be affected.', cta: 'Clinical evaluation is recommended. NPMC offers a QEEG + TMS + Neurofeedback protocol.' };
         return             { level: 'Severe burnout',           band: 'red',    desc: 'Burnout symptoms are serious. Please do not delay visiting a specialist.', cta: 'Please contact us. NPMC is ready to help you.' };
@@ -243,7 +243,7 @@
         'Мысли о том, что лучше было бы умереть, или мысли причинить себе вред каким-либо образом.',
       ],
       score(total) {
-        if (total <= 4)  return { level: 'Минимальная или отсутствует',   band: 'green',  desc: 'Симптомы депрессии практически отсутствуют. Это хороший знак — продолжайте вести здоровый образ жизни.', cta: 'Рекомендуем профилактический QEEG Brain Check для оценки функционального потенциала вашего мозга.' };
+        if (total <= 4)  return { level: 'Минимальная или отсутствует',   band: 'green',  desc: 'Симптомы депрессии практически отсутствуют. Это хороший знак — продолжайте вести здоровый образ жизни.', cta: 'Рекомендуем профилактическое исследование QEEG для оценки функционального потенциала вашего мозга.' };
         if (total <= 9)  return { level: 'Лёгкая депрессия',              band: 'yellow', desc: 'Выявлены лёгкие симптомы. Состояние управляемо, но некоторое внимание будет полезно.', cta: 'Рекомендуется консультация специалиста. В NPMC QEEG-диагностика поможет получить чёткую картину.' };
         if (total <= 14) return { level: 'Умеренная депрессия',           band: 'orange', desc: 'Симптомы заметны и могут влиять на повседневное функционирование.', cta: 'Консультация специалиста важна. NPMC предлагает протокол QEEG + нейропсихомодуляция.' };
         if (total <= 19) return { level: 'Умеренно-тяжёлая депрессия',     band: 'red',    desc: 'Симптомы значительны. Этот результат указывает на необходимость клинической оценки.', cta: 'Пожалуйста, как можно скорее обратитесь к специалисту. В NPMC мы готовы вам помочь.' };
@@ -268,7 +268,7 @@
         'Чувство страха, будто может случиться что-то ужасное.',
       ],
       score(total) {
-        if (total <= 4)  return { level: 'Минимальная тревога',  band: 'green',  desc: 'Симптомы тревоги минимальны. Это хороший результат.', cta: 'Рекомендуем Brain Check в профилактических целях.' };
+        if (total <= 4)  return { level: 'Минимальная тревога',  band: 'green',  desc: 'Симптомы тревоги минимальны. Это хороший результат.', cta: 'Рекомендуем исследование QEEG в профилактических целях.' };
         if (total <= 9)  return { level: 'Лёгкая тревога',       band: 'yellow', desc: 'Выявлены лёгкие симптомы тревоги. Они могут влиять на повседневную жизнь.', cta: 'Рекомендуем консультацию. В NPMC нейробиоуправление — эффективный инструмент против тревоги.' };
         if (total <= 14) return { level: 'Умеренная тревога',    band: 'orange', desc: 'Симптомы тревоги заметны. Рекомендуется клиническая оценка.', cta: 'Визит к специалисту важен. NPMC предлагает протокол QEEG + ТМС + нейробиоуправление.' };
         return             { level: 'Тяжёлая тревога',           band: 'red',    desc: 'Симптомы тревоги серьёзны. Пожалуйста, обратитесь к специалисту.', cta: 'Пожалуйста, свяжитесь с нами — NPMC готов вам помочь.' };
@@ -297,7 +297,7 @@
         if (positives >= 4) {
           return { level: 'Соответствует симптомам СДВГ', band: 'orange', desc: `${positives} из 6 вопросов отвечены положительно. Этот результат указывает на высокую согласованность с СДВГ у взрослых.`, cta: 'QEEG-диагностика + нейробиоуправление — один из наиболее научно подтверждённых методов при СДВГ. NPMC подготовит для вас индивидуальный план.' };
         }
-        return { level: 'Симптомы СДВГ менее выражены', band: 'green', desc: `${positives} из 6 вопросов отвечены положительно. Симптомы ниже порога, характерного для СДВГ.`, cta: 'Если у вас остаются вопросы о внимании и концентрации, Brain Check в NPMC поможет найти ответы.' };
+        return { level: 'Симптомы СДВГ менее выражены', band: 'green', desc: `${positives} из 6 вопросов отвечены положительно. Симптомы ниже порога, характерного для СДВГ.`, cta: 'Если у вас остаются вопросы о внимании и концентрации, исследование QEEG в NPMC поможет найти ответы.' };
       },
     },
 
@@ -321,7 +321,7 @@
         'Чувствуете ли вы, что ваша энергия полностью истощена?',
       ],
       score(total) {
-        if (total <= 10) return { level: 'Выгорание не выявлено', band: 'green',  desc: 'Симптомы выгорания минимальны. Ваш энергетический баланс в хорошем состоянии.', cta: 'Рекомендуем Brain Check для оценки функционального потенциала вашего мозга.' };
+        if (total <= 10) return { level: 'Выгорание не выявлено', band: 'green',  desc: 'Симптомы выгорания минимальны. Ваш энергетический баланс в хорошем состоянии.', cta: 'Рекомендуем исследование QEEG для оценки функционального потенциала вашего мозга.' };
         if (total <= 20) return { level: 'Лёгкое выгорание',      band: 'yellow', desc: 'Выявлены симптомы физической или эмоциональной усталости. Некоторое внимание будет полезно.', cta: 'Нейробиоуправление — эффективный инструмент для регуляции стресса. NPMC подготовит для вас индивидуальный план.' };
         if (total <= 30) return { level: 'Умеренное выгорание',   band: 'orange', desc: 'Симптомы выгорания значительны. Повседневное функционирование может страдать.', cta: 'Рекомендуется клиническая оценка. NPMC предлагает протокол QEEG + ТМС + нейробиоуправление.' };
         return             { level: 'Тяжёлое выгорание',          band: 'red',    desc: 'Симптомы выгорания серьёзны. Пожалуйста, не откладывайте визит к специалисту.', cta: 'Пожалуйста, свяжитесь с нами. NPMC готов вам помочь.' };
