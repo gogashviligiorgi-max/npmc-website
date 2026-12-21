@@ -340,7 +340,7 @@
       consentHint: 'თუ არ მონიშნავთ — შედეგს მაინც ნახავთ, მაგრამ არაფერი გაიგზავნება და მონაცემების შევსებაც საჭირო არ არის.',
       notSent:   'შედეგი მხოლოდ თქვენ ხედავთ — არაფერი გაგზავნილა. თუ გინდათ, რომ დაგიკავშირდეთ, დაგვირეკეთ: +995 511 44 00 99.',
       phq9Item9: { level: 'მნიშვნელოვანია სპეციალისტთან საუბარი', band: 'orange', desc: 'თქვენი პასუხები მიუთითებს, რომ ახლა მნიშვნელოვანია სპეციალისტთან საუბარი — გთხოვთ, დაგვიკავშირდეთ დღესვე.', cta: 'დაგვირეკეთ: +995 511 44 00 99. ჩვენ მოგისმენთ და ერთად განვსაზღვრავთ შემდეგ ნაბიჯს.' },
-      crisis:    '<strong>⚠️ თქვენ მონიშნეთ, რომ გქონიათ ფიქრები საკუთარი თავის დაზიანებაზე.</strong> ეს მნიშვნელოვანია — მარტო ნუ დარჩებით ამ ფიქრებთან. თუ ახლა საფრთხეში ხართ, <strong>დარეკეთ 112-ზე</strong> (უფასო, 24/7) ან მიმართეთ უახლოეს გადაუდებელ განყოფილებას. შეგიძლიათ დაგვირეკოთ: <a href="tel:+995511440099">+995 511 44 00 99</a> (ორშ–შაბ 10:00–19:00).',
+      crisis:    '<strong>⚠️ თქვენ მონიშნეთ, რომ გქონიათ ფიქრები საკუთარი თავის დაზიანებაზე.</strong> ეს მნიშვნელოვანია — მარტო ნუ დარჩებით ამ ფიქრებთან. თუ ახლა საფრთხეში ხართ, <strong>დარეკეთ 112-ზე</strong> (უფასო, 24/7) ან მიმართეთ უახლოეს გადაუდებელ განყოფილებას. შეგიძლიათ დაგვირეკოთ: <a href="tel:+995511440099">+995 511 44 00 99</a> (ორშ–პარ 10:00–19:00).',
     },
     en: {
       fillInfo:  'Please fill in your first name, last name, email, and phone number.',
@@ -351,7 +351,7 @@
       consentHint: 'If you leave this unticked you still see your result, but nothing is sent and you do not need to fill in your details.',
       notSent:   'Only you can see this result — nothing was sent. If you would like us to contact you, call +995 511 44 00 99.',
       phq9Item9: { level: 'It is important to talk to a specialist', band: 'orange', desc: 'Your answers suggest that it is important to talk to a specialist now — please contact us today.', cta: 'Call us: +995 511 44 00 99. We will listen and work out the next step together.' },
-      crisis:    '<strong>⚠️ You indicated thoughts of hurting yourself.</strong> This matters — please do not stay alone with these thoughts. If you are in danger now, <strong>call 112</strong> (free, 24/7) or go to the nearest emergency department. You can also call us: <a href="tel:+995511440099">+995 511 44 00 99</a> (Mon–Sat 10:00–19:00).',
+      crisis:    '<strong>⚠️ You indicated thoughts of hurting yourself.</strong> This matters — please do not stay alone with these thoughts. If you are in danger now, <strong>call 112</strong> (free, 24/7) or go to the nearest emergency department. You can also call us: <a href="tel:+995511440099">+995 511 44 00 99</a> (Mon–Fri 10:00–19:00).',
     },
     ru: {
       fillInfo:  'Пожалуйста, заполните имя, фамилию, эл. почту и номер телефона.',
