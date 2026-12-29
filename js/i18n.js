@@ -31,18 +31,18 @@
       },
 
       hero: {
-        badge:   'ქართულ-ამერიკული კლინიკა · თბილისი',
-        title:   'ფიქრები არ გასვენებთ? <span class="hero__title-accent">ვმუშაობთ ტვინთან და ფიქრებთან&nbsp;— ერთდროულად.</span>',
-        subtitle:'შფოთვა, აკვიატებული ფიქრები, დეპრესია. ჯერ ვხედავთ თქვენი ტვინის რუკას. შემდეგ მაგნიტურ სტიმულაციას და ფსიქოთერაპიას ერთ სეანსში ვაერთიანებთ. ამას ნეიროფსიქომოდულაცია ჰქვია.',
-        btn1:    'დაჯავშნე კონსულტაცია',
-        btn2:    'ნახეთ, როგორ ვმუშაობთ',
+        badge:   'NPMC · ქართულ-ამერიკული კლინიკა თბილისში',
+        title:   'მაგნიტური სტიმულაცია და ფსიქოთერაპია <span class="hero__title-accent">ერთ სეანსში</span>',
+        subtitle:'ტვინის რუკით ვარჩევთ, რომელ უბანზე ჩავატაროთ სტიმულაცია. პროცედურის დროს ფსიქოთერაპევტთან ერთად მუშაობთ შფოთვასა და აკვიატებულ აზრებზე.<span class="hero__also">მოგვმართეთ მაშინაც, თუ დეპრესია ან უძილობა გაწუხებთ, ან კონცენტრაცია გიჭირთ.</span>',
+        btn1:    'დაჯავშნეთ კონსულტაცია',
+        btn2:    'გაეცანით ჩვენს მეთოდებს',
       },
 
       stats: {
         s1: 'წლიანი გამოცდილება',
-        s2: 'მკურნალობა თქვენი ტვინის რუკით',
-        s3: 'TMS — დეპრესია და OCD',
-        s4: 'ნემსისა და ნარკოზის გარეშე',
+        s2: 'მკურნალობას თქვენი ტვინის რუკის მიხედვით ვგეგმავთ.',
+        s3: 'FDA-მ TMS-ის ზოგიერთი აპარატის გამოყენება დეპრესიისა და OCD-ის სამკურნალოდ დაუშვა.',
+        s4: 'ასე ტარდება TMS.',
       },
 
       services: {
@@ -354,18 +354,18 @@
       },
 
       hero: {
-        badge:   'Georgian-American clinic · Tbilisi',
-        title:   'Thoughts that won’t let you rest? <span class="hero__title-accent">We work with the brain and the thoughts&nbsp;— at the same time.</span>',
-        subtitle:'Anxiety, obsessive thoughts, depression. First we look at the map of your brain. Then we combine magnetic stimulation and psychotherapy in one session. We call it neuropsychomodulation.',
+        badge:   'NPMC · A Georgian-American clinic in Tbilisi',
+        title:   'Magnetic stimulation and psychotherapy <span class="hero__title-accent">in one session</span>',
+        subtitle:'We use your brain map to choose the area to stimulate. During stimulation, you work with a therapist on anxiety and intrusive thoughts.<span class="hero__also">We also offer care for depression, insomnia and difficulty concentrating.</span>',
         btn1:    'Book a consultation',
-        btn2:    'See how we work',
+        btn2:    'Explore our methods',
       },
 
       stats: {
-        s1: 'Years of Experience',
-        s2: 'Treatment built on your brain map',
-        s3: 'TMS — depression & OCD',
-        s4: 'No needles, no anesthesia',
+        s1: 'years of experience',
+        s2: 'We use your brain map to plan your treatment.',
+        s3: 'The FDA has cleared certain TMS devices for treating depression and OCD.',
+        s4: 'Neither is required for TMS.',
       },
 
       services: {
@@ -899,18 +899,18 @@
       },
 
       hero: {
-        badge:   'Грузино-американская клиника · Тбилиси',
-        title:   'Мысли не дают покоя? <span class="hero__title-accent">Работаем с&nbsp;мозгом и&nbsp;с&nbsp;мыслями&nbsp;— одновременно.</span>',
-        subtitle:'Тревога, навязчивые мысли, депрессия. Сначала мы видим карту вашего мозга. Затем соединяем магнитную стимуляцию и психотерапию в одном сеансе. Это называется нейропсихомодуляция.',
+        badge:   'NPMC · Грузино-американская клиника в Тбилиси',
+        title:   'Магнитная стимуляция и психотерапия <span class="hero__title-accent">на одном сеансе</span>',
+        subtitle:'По карте мозга мы выбираем участок для стимуляции. Во время процедуры вы обсуждаете с психотерапевтом тревогу и навязчивые мысли.<span class="hero__also">К нам также обращаются при депрессии, бессоннице и трудностях с концентрацией.</span>',
         btn1:    'Записаться на консультацию',
-        btn2:    'Как мы работаем',
+        btn2:    'Узнать о наших методах',
       },
 
       stats: {
-        s1: 'Лет опыта',
-        s2: 'Лечение по карте вашего мозга',
-        s3: 'ТМС — депрессия и ОКР',
-        s4: 'Без игл и наркоза',
+        s1: 'лет опыта',
+        s2: 'Мы планируем лечение с учётом вашей карты мозга.',
+        s3: 'FDA разрешило применять некоторые аппараты ТМС для лечения депрессии и ОКР.',
+        s4: 'Именно так проходит процедура ТМС.',
       },
 
       services: {
