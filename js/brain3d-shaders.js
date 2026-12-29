@@ -6,10 +6,10 @@ window.NPMC_SHADERS = (function () {
   'use strict';
 
   const CAMERA = `
-    uniform mat3 uView; uniform vec4 uCam; uniform vec3 uAt; // zoom, aspect, distance · point looked at
+    uniform mat3 uView; uniform vec4 uCam; uniform vec3 uAt; // zoom, aspect, distance, depth range · point looked at
     vec4 project(vec3 p) {
       vec3 v = uView * (p - uAt); float w = uCam.z - v.z;
-      return vec4(v.x * uCam.x / uCam.y, v.y * uCam.x, ((w - 3.0) / 13.0 * 2.0 - 1.0) * w, w);
+      return vec4(v.x * uCam.x / uCam.y, v.y * uCam.x, ((w - uCam.z * .3333) / uCam.w * 2.0 - 1.0) * w, w);
     }`;
   const LIGHT = 'const vec3 KEY = vec3(-.42, .66, .62);';
 
@@ -63,26 +63,54 @@ window.NPMC_SHADERS = (function () {
       }`,
   };
 
-  /* People: clear shapes, brightest at the edge like glass; the neck and shoulders melt away */
+  /* People: clear like glass, brightest at the edge. The bust melts away at the shoulders;
+     the seated body has soft clothes (aSulc: 0 head, .06 hair, .2 hands, .4 shoes, .7 trousers, 1 top). */
   const human = {
-    vs: `attribute vec3 aPos; attribute vec3 aNormal; uniform vec4 uBox; uniform vec4 uPlace; // moved by xyz, w = -1 turns around
-      varying vec3 vP; varying vec3 vN; ${CAMERA}
+    vs: `attribute vec3 aPos; attribute vec3 aNormal; attribute float aSulc; uniform vec4 uBox; uniform vec4 uPlace; // moved by xyz, w = -1 turns around
+      varying vec3 vP; varying vec3 vN; varying float vS; ${CAMERA}
       void main() {
-        vec3 p = aPos * uBox.w + uBox.xyz; vP = p; vec3 turn = vec3(uPlace.w, uPlace.w, 1.0);
+        vec3 p = aPos * uBox.w + uBox.xyz; vP = p; vS = aSulc; vec3 turn = vec3(uPlace.w, uPlace.w, 1.0);
         vN = uView * (aNormal * turn); gl_Position = project(p * turn + uPlace.xyz);
       }`,
     fs: `precision highp float; ${LIGHT}
-      varying vec3 vP; varying vec3 vN; uniform float uAlpha, uMilk, uOpen; uniform vec3 uTarget, uTint;
+      varying vec3 vP; varying vec3 vN; varying float vS; uniform float uBody, uMilk, uSolid, uOpen; uniform vec3 uTarget, uTint, uTop, uLegs;
       void main() {
-        float fade = smoothstep(-2.75, -1.55, vP.z) * smoothstep(1.75, 1.05, abs(vP.x));
+        float dressed = smoothstep(.27, .32, vS), body = smoothstep(.10, .15, vS), hair = step(.03, vS) * step(vS, .10);
+        vec3 cloth = mix(mix(vec3(.93, .91, .95), uLegs, smoothstep(.53, .57, vS)), uTop, smoothstep(.83, .87, vS));
+        float melt = smoothstep(-2.75, -1.55, vP.z) * smoothstep(1.75, 1.05, abs(vP.x));
+        float fade = mix(mix(melt, 1.0, uBody), uBody, body);
         float open = 1.0 - uOpen * (1.0 - smoothstep(.62, 1.05, distance(vP, uTarget)));
         if (fade * open < .02) discard;
         vec3 n = normalize(vN);
         float edge = pow(1.0 - abs(n.z), 2.2);
         float lit = clamp((dot(n, normalize(KEY)) + .4) / 1.4, 0.0, 1.0);
-        float a = clamp(edge * .92 + mix(.045, .34, uMilk) * (.35 + .9 * lit), 0.0, 1.0) * fade * open * uAlpha;
-        vec3 col = mix(uTint * .82, vec3(1.0, .95, .92), edge * .55 + lit * .25);
+        float a = clamp(edge * .92 + mix(.045, .34, uMilk) * (.35 + .9 * lit), 0.0, 1.0);
+        vec3 tint = mix(uTint, vec3(.46, .34, .30), hair);
+        vec3 col = mix(tint * .82, vec3(1.0, .95, .92), edge * .55 + lit * .25);
+        float real = max(body, uSolid);
+        a = mix(a, 1.0, real);
+        col = mix(col, tint * (.50 + .52 * lit) + edge * .12, real * (1.0 - dressed));
+        col = mix(col, cloth * (.42 + .62 * lit) + edge * vec3(.16, .14, .20), dressed);
+        a *= fade * open;
         gl_FragColor = vec4(col * a, a);
+      }`,
+  };
+
+  /* Two armchairs, the stand that holds the coil, the notebook */
+  const room = {
+    vs: `attribute vec3 aPos; attribute vec3 aNormal; attribute float aSulc; uniform vec4 uBox;
+      varying vec3 vN; varying float vS, vZ; ${CAMERA}
+      void main() { vec3 p = aPos * uBox.w + uBox.xyz; vZ = p.z; vS = aSulc; vN = uView * aNormal; gl_Position = project(p); }`,
+    fs: `precision highp float; ${LIGHT}
+      varying vec3 vN; varying float vS, vZ; uniform float uAlpha;
+      void main() {
+        float kind = floor(vS * 255.0 / 32.0 + .5); vec3 n = normalize(vN);
+        vec3 base = kind < .5 ? vec3(.47, .41, .60) : kind < 1.5 ? vec3(.40, .54, .62) : kind < 2.5 ? vec3(.93, .92, .96) : kind < 3.5 ? vec3(.90, .70, .42) : vec3(1.0, .97, .90);
+        float lit = clamp((dot(n, normalize(KEY)) + .5) / 1.5, 0.0, 1.0);
+        vec3 col = base * (vec3(.36, .34, .42) + .74 * lit * lit);
+        col += pow(1.0 - max(n.z, 0.0), 3.0) * vec3(.30, .26, .38) * .45;
+        col *= mix(.62, 1.0, smoothstep(-14.0, -8.5, vZ));
+        gl_FragColor = vec4(col * uAlpha, uAlpha);
       }`,
   };
 
@@ -136,15 +164,31 @@ window.NPMC_SHADERS = (function () {
   const voice = {
     vs: PANEL_VS,
     fs: `precision highp float; varying vec2 vUv; uniform float uAlpha, uTime;
-      float say(vec2 p, float t) {
-        float r = length(p); float cone = smoothstep(.62, .30, abs(atan(p.y, p.x)));
-        return pow(.5 + .5 * sin(r * 11.0 - t * 3.0), 5.0) * cone * smoothstep(.12, .45, r) * smoothstep(1.95, .95, r);
+      float say(float way, float y) { // way: 0 at the speaker, 1 at the listener
+        float wide = mix(.20, .85, smoothstep(0.0, .7, way));
+        float arc = pow(.5 + .5 * sin((way * 9.0 + y * y * 1.1) * 6.4 - uTime * 2.6), 7.0);
+        return arc * smoothstep(wide, wide * .45, abs(y)) * smoothstep(.05, .22, way) * smoothstep(.90, .45, way);
       }
       void main() {
-        float turn = smoothstep(-.35, .35, sin(uTime * .8));
-        float a = say(vec2(1.05 - vUv.x, vUv.y), uTime) * turn, b = say(vec2(1.05 + vUv.x, vUv.y), uTime) * (1.0 - turn);
-        vec3 col = (vec3(.80, .74, 1.0) * a + vec3(1.0, .85, .62) * b) * uAlpha * .95;
-        gl_FragColor = vec4(col, (a + b) * uAlpha * .6);
+        float turn = sin(uTime * .8), way = vUv.x * .5 + .5;
+        float a = say(way, vUv.y) * smoothstep(.0, .4, turn), b = say(1.0 - way, vUv.y) * smoothstep(.0, .4, -turn);
+        vec3 col = (vec3(.80, .74, 1.0) * a + vec3(1.0, .85, .62) * b) * uAlpha;
+        gl_FragColor = vec4(col, (a + b) * uAlpha * .5);
+      }`,
+  };
+
+  /* Floor: a pool of soft light with a shadow under each armchair */
+  const floor = {
+    vs: PANEL_VS,
+    fs: `precision highp float; varying vec2 vUv; uniform float uAlpha;
+      float under(vec2 p, vec2 c, vec2 s) { vec2 d = (p - c) / s; return exp(-dot(d, d)); }
+      void main() {
+        vec2 p = vUv * vec2(15.0, 23.0) + vec2(0.0, 9.5);
+        float pool = smoothstep(1.0, .15, length(vUv));
+        float shade = max(under(p, vec2(0.0, 2.0), vec2(4.6, 5.2)), under(p, vec2(0.0, 18.5), vec2(4.6, 5.2)));
+        vec3 col = mix(vec3(.40, .36, .60), vec3(.05, .05, .12), shade * .85);
+        float a = pool * mix(.34, .60, shade) * uAlpha;
+        gl_FragColor = vec4(col * a, a);
       }`,
   };
 
@@ -175,5 +219,5 @@ window.NPMC_SHADERS = (function () {
       }`,
   };
 
-  return { brain, human, solid, field, dot, voice, screen };
+  return { brain, human, room, floor, solid, field, dot, voice, screen };
 })();

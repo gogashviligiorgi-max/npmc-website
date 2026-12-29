@@ -3,7 +3,7 @@
    Brain: FreeSurfer "fsaverage" (average of 40 real MRI scans), gently smoothed.
    People: MakeHuman base shape (CC0). Both made light in models/*.bin.
    [data-brain="hero"] sways slowly; [data-brain="method"] shows the four steps while you scroll:
-   brain map · coil on the brain + talk with the therapist · training with a screen · map again.
+   brain map · patient in an armchair with the coil on, therapist in another one opposite · training with a screen · map again.
    Plain WebGL, no libraries; the painting is in js/brain3d-shaders.js. Until it is ready
    (or if the browser cannot show it) the picture under it stays.
    Stops when off screen, when the visitor presses pause, and for "reduce motion" settings.
@@ -27,26 +27,30 @@
   };
 
   /* ── What each scene looks like: camera (angle, half of the visible width, point looked at) and how strong each part is ── */
-  const HERO = { az: 42, el: 7, size: 1.62, x: 0, y: .08, z: -.34, map: 0, relief: 0, dots: 0, coil: 0, talk: 0, train: 0, wave: .35 };
-  const MAP = { az: 38, el: 20, size: 1.58, x: 0, y: .05, z: -.12, map: 1, relief: 0, dots: 1, coil: 0, talk: 0, train: 0, wave: 0 };
+  const HERO = { az: 42, el: 7, size: 1.62, x: 0, y: .08, z: -.34, map: 0, relief: 0, dots: 0, coil: 0, talk: 0, train: 0, wave: .35, dist: 9 };
+  const MAP = { az: 38, el: 20, size: 1.58, x: 0, y: .05, z: -.12, map: 1, relief: 0, dots: 1, coil: 0, talk: 0, train: 0, wave: 0, dist: 9 };
   const STEPS = [
     MAP,
-    { az: 78, el: 13, size: 2.22, x: 0, y: 1.02, z: -.36, map: .30, relief: .4, dots: 0, coil: 1, talk: 1, train: 0, wave: 0 },
-    { az: 126, el: 10, size: 2.42, x: .3, y: 1.12, z: -.40, map: 0, relief: .6, dots: 1, coil: 0, talk: 0, train: 1, wave: 1 },
+    { az: 124, el: 13, size: 7.7, x: 1.4, y: 5.15, z: -4.5, map: .30, relief: .4, dots: 0, coil: 1, talk: 1, train: 0, wave: 0, dist: 15 },
+    { az: 126, el: 10, size: 2.42, x: .3, y: 1.12, z: -.40, map: 0, relief: .6, dots: 1, coil: 0, talk: 0, train: 1, wave: 1, dist: 9 },
     Object.assign({}, MAP, { relief: .68 }),
   ];
   const KEYS = Object.keys(HERO);
+  const PATIENT = { milk: .12, solid: 0, skin: [.84, .80, .98], top: [.76, .73, .95], legs: [.47, .47, .70] };
+  const GUIDE = { milk: .60, solid: 1, skin: [.98, .82, .72], top: [.55, .80, .78], legs: [.36, .40, .56] };
 
   /* 19 electrode places of the standard 10–20 cap, laid on the head shape */
   const CAP = [[-.343,1.195,-.27], [0.328,1.195,-.27], [-.824,.682,-.302], [-.674,.877,.318], [-.007,1.005,.697], [0.659,.877,.318], [0.8,.711,-.31], [-.924,.029,-.284], [-.798,.043,.625], [0.098,.039,1.068], [0.832,.045,.529], [0.976,.058,-.327], [-.792,-.564,-.187], [-.647,-.731,.4], [0.089,-.774,.716], [0.632,-.731,.4], [0.777,-.564,-.187], [-.3,-1.046,-.12], [0.285,-1.046,-.12]];
   const TARGET = [.486, .447, .365]; // right frontal area, on the surface of the brain
-  const THERAPIST = [-.35, 3.52, -.02, -1]; // sits opposite, turned to the patient
-  const MOUTHS = [-.17, 1.79, -1.13]; // middle point between the two
+  const HERE = [0, 0, 0, 1];
+  const THERAPIST = [0, 19, .282, -1]; // sits opposite at some distance, turned to the patient
+  const FLOOR = -14.067;
+  const VOICE = { mid: [0, 9.5, -.98], reach: 8.1 }; // from mouth to mouth
 
   /* ── Mesh files: gzip; every number stored as a small step from the one before ── */
   let meshPromise = null;
   function load(name) {
-    return fetch('/models/' + name + '?v=2')
+    return fetch('/models/' + name + '?v=3')
       .then((r) => { if (!r.ok) throw new Error(name + ' ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); })
       .then(unpack);
   }
@@ -54,6 +58,8 @@
     if (!meshPromise) meshPromise = Promise.all([load(phone ? 'brain-s.bin' : 'brain.bin'), load('human.bin')]);
     return meshPromise;
   }
+  // The room is needed only for the four steps, not for the first screen.
+  const loadRoom = () => Promise.all(['patient.bin', 'therapist.bin', 'room.bin'].map(load));
 
   function unpack(buf) {
     const b = new Uint8Array(buf); const head = new DataView(buf);
@@ -147,12 +153,13 @@
 
   function buffer(gl, kind, data) { const b = gl.createBuffer(); gl.bindBuffer(kind, b); gl.bufferData(kind, data, gl.STATIC_DRAW); return b; }
 
-  function createScene(canvas, [brainMesh, humanMesh]) {
+  function createScene(canvas, [brainMesh, humanMesh], room) {
     const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' });
     if (!gl) throw new Error('no webgl');
     const P = {}; Object.keys(PAINT).forEach((name) => { P[name] = program(gl, PAINT[name]); });
     const model = (m) => ({ v: buffer(gl, gl.ARRAY_BUFFER, m.vertices), i: buffer(gl, gl.ELEMENT_ARRAY_BUFFER, m.index), n: m.index.length, box: m.box });
     const M = { brain: model(brainMesh), human: model(humanMesh), coil: model(buildCoil()), ring: model(buildRing()) };
+    if (room) ['patient', 'therapist', 'room'].forEach((name, i) => { M[name] = model(room[i]); });
     const cap = buffer(gl, gl.ARRAY_BUFFER, new Float32Array(CAP.flatMap((p, i) => [...p, i])));
     const signalData = buildSignal(); const signal = buffer(gl, gl.ARRAY_BUFFER, signalData);
     const quad = buffer(gl, gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]));
@@ -188,11 +195,14 @@
       use(prog, values); gl.bindBuffer(gl.ARRAY_BUFFER, quad); attr(prog, [['aCorner', 2, gl.FLOAT, false, 0]], 8);
       gl.disable(gl.CULL_FACE); gl.depthMask(false); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.depthMask(true); gl.enable(gl.CULL_FACE);
     }
-    // A clear body: first its depth alone, then its colour, so only the nearest surface shows.
-    function person(alpha, milk, tint, place, open) {
-      const values = { uBox: M.human.box, uPlace: place, uAlpha: alpha, uMilk: milk, uTint: tint, uOpen: open, uTarget: TARGET };
-      gl.colorMask(false, false, false, false); mesh(P.human, M.human, values, PACKED, 12);
-      gl.colorMask(true, true, true, true); mesh(P.human, M.human, values, PACKED, 12);
+    // First its depth alone, then its colour, so only the nearest surface shows.
+    function layered(prog, m, values) {
+      gl.colorMask(false, false, false, false); mesh(prog, m, values, PACKED, 12);
+      gl.colorMask(true, true, true, true); mesh(prog, m, values, PACKED, 12);
+    }
+    // look: how milky or solid the head is, its colour, colours of the clothes. seated: how much of the body below the neck is shown
+    function person(m, look, place, seated, open) {
+      layered(P.human, m, { uBox: m.box, uPlace: place, uMilk: look.milk, uSolid: look.solid, uTint: look.skin, uTop: look.top, uLegs: look.legs, uBody: seated, uOpen: open, uTarget: TARGET });
     }
     // Field rings go through the brain, so they are drawn over it.
     function magneticField(strength, time) {
@@ -208,7 +218,7 @@
     function aim(s, w, h) {
       const ca = Math.cos(s.az * RAD), sa = Math.sin(s.az * RAD), ce = Math.cos(s.el * RAD), se = Math.sin(s.el * RAD);
       const d = [sa * ce, ca * ce, se], r = [-ca, sa, 0], u = [-sa * se, -ca * se, ce];
-      shot = { r, u, at: [s.x, s.y, s.z], cam: [9 / s.size * Math.min(1, w / h), w / h, 9, 0], view: new Float32Array([r[0], u[0], d[0], r[1], u[1], d[1], r[2], u[2], d[2]]) };
+      shot = { r, u, at: [s.x, s.y, s.z], cam: [s.dist / s.size * Math.min(1, w / h), w / h, s.dist, 13 + (s.dist - 9) * 6], view: new Float32Array([r[0], u[0], d[0], r[1], u[1], d[1], r[2], u[2], d[2]]) };
     }
 
     return function draw(s, time) {
@@ -219,6 +229,13 @@
       gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); aim(s, w, h);
       const calmness = .5 - .5 * Math.cos(time * .5); const unit = Math.min(w, h) / s.size;
 
+      const seated = M.patient && s.talk > .01 ? s.talk : 0;
+      if (seated) {
+        gl.enable(gl.BLEND);
+        panel(P.floor, { uMid: [0, 9.5, FLOOR], uSide: [15, 0, 0], uUp: [0, 23, 0], uAlpha: seated });
+        layered(P.room, M.room, { uBox: M.room.box, uAlpha: seated });
+        gl.disable(gl.BLEND);
+      }
       mesh(P.brain, M.brain, { uBox: M.brain.box, uMap: s.map, uRelief: s.relief, uPulse: s.coil, uWave: s.wave, uCalm: s.train > .02 ? calmness : .4, uTalk: s.talk, uTime: time, uTarget: TARGET }, PACKED, 12);
       gl.enable(gl.BLEND);
       if (s.coil > .01) {
@@ -226,11 +243,11 @@
         const away = (1 - s.coil) * 1.1;
         mesh(P.solid, M.coil, { uShift: OUT.map((x) => x * away), uAlpha: Math.min(1, s.coil * 1.3) }, FLOATS, 28);
       }
-      person(1, .12, [.84, .80, .98], [0, 0, 0, 1], s.coil);
+      person(seated ? M.patient : M.human, PATIENT, HERE, seated, s.coil);
+      if (seated) person(M.therapist, GUIDE, THERAPIST, seated, 0);
       if (s.dots > .01) dots(cap, CAP.length, { uAlpha: s.dots, uSize: unit * .082, uFlow: 0, uTime: time });
       if (s.talk > .01) {
-        person(s.talk, .42, [1.0, .86, .72], THERAPIST, 0);
-        panel(P.voice, { uMid: MOUTHS, uSide: shot.r.map((x) => x * .41), uUp: shot.u.map((x) => x * .60), uAlpha: s.talk, uTime: time });
+        panel(P.voice, { uMid: VOICE.mid, uSide: [0, VOICE.reach, 0], uUp: shot.u.map((x) => x * 1.5), uAlpha: s.talk, uTime: time });
       }
       if (s.train > .01) {
         panel(P.screen, { uMid: SCREEN.mid, uSide: SCREEN.side, uUp: SCREEN.up, uAlpha: s.train, uTime: time, uCalm: calmness });
@@ -243,7 +260,8 @@
   /* ── One stage on the page ── */
   async function start(stage) {
     const canvas = stage.querySelector('canvas'); const isHero = stage.dataset.brain === 'hero';
-    const draw = createScene(canvas, await loadMesh());
+    const [body, room] = await Promise.all([loadMesh(), isHero ? null : loadRoom()]);
+    const draw = createScene(canvas, body, room);
     const goal = () => (isHero ? HERO : STEPS[Number(stage.dataset.step) || 0]);
     const now = Object.assign({}, goal());
     let visible = false, frame = 0, last = 0, clock = 4.4, lost = false;
@@ -254,7 +272,7 @@
       return moving;
     }
     function paint() {
-      const sway = Math.sin((clock - 4.4) * (isHero ? .22 : .35)) * (isHero ? 34 : 4);
+      const sway = Math.sin((clock - 4.4) * (isHero ? .22 : .35)) * (isHero ? 34 : 4 - 2 * now.talk);
       draw(Object.assign({}, now, { az: now.az + sway }), clock);
     }
     function tick(ms) {
