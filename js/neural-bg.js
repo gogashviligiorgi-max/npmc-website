@@ -8,6 +8,7 @@
   /* ── canvas setup ── */
   const canvas = document.createElement('canvas');
   canvas.id = 'neural-bg';
+  canvas.setAttribute('aria-hidden', 'true'); // decoration only
   canvas.style.cssText = [
     'position:fixed',
     'inset:0',

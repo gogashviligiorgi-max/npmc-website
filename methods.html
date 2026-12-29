@@ -10,7 +10,7 @@
   <meta name="description" content="როგორ მუშაობს QEEG დიაგნოსტიკა, TMS, ნეიროფიდბექი და QEEG-ზე დაფუძნებული ფსიქოთერაპია — დეტალური ახსნა პაციენტებისა და სპეციალისტებისთვის.">
   <link rel="canonical" href="https://npmc.ge/methods">
   <link rel="stylesheet" href="css/styles.css?v=6">
-  <link rel="stylesheet" href="css/theme.css?v=5">
+  <link rel="stylesheet" href="css/theme.css?v=6">
   <script src="js/theme-choice.js"></script>
 </head>
 <body>
@@ -100,7 +100,7 @@
           <!-- EEG head + QEEG topo map — side by side -->
           <div class="qeeg-visual-pair">
             <div class="qeeg-visual-item">
-              <canvas id="qeegEegHead" width="200" height="200"></canvas>
+              <canvas id="qeegEegHead" role="img" aria-label="თავის სქემა EEG სენსორებით" width="200" height="200"></canvas>
               <p class="qeeg-visual-label" data-tx="eegRec">EEG ჩაწერა</p>
             </div>
             <div class="qeeg-visual-arrow">
@@ -109,7 +109,7 @@
               </svg>
             </div>
             <div class="qeeg-visual-item">
-              <canvas id="qeegTopoMap" width="200" height="200"></canvas>
+              <canvas id="qeegTopoMap" role="img" aria-label="ტვინის აქტივობის ფერადი რუკა, ილუსტრაცია" width="200" height="200"></canvas>
               <p class="qeeg-visual-label" data-tx="brainMap">ტვინის ციფრული რუკა</p>
             </div>
           </div>
@@ -121,7 +121,7 @@
                 <span class="eeg-wave-name eeg-wave-name--delta">Delta</span>
                 <span class="eeg-wave-hz">0.5–4 Hz</span>
               </div>
-              <canvas class="eeg-canvas" id="wave-delta" width="260" height="44"></canvas>
+              <canvas class="eeg-canvas" id="wave-delta" role="img" aria-label="დელტა ტალღა, 0.5–4 ჰერცი: ნელი" width="260" height="44"></canvas>
               <span class="eeg-wave-desc">ძილი, გამოჯანმრთელება. ჭარბი სიგნალი — ყურადღების სირთულე</span>
             </div>
             <div class="eeg-wave-row">
@@ -129,7 +129,7 @@
                 <span class="eeg-wave-name eeg-wave-name--theta">Theta</span>
                 <span class="eeg-wave-hz">4–8 Hz</span>
               </div>
-              <canvas class="eeg-canvas" id="wave-theta" width="260" height="44"></canvas>
+              <canvas class="eeg-canvas" id="wave-theta" role="img" aria-label="თეტა ტალღა, 4–8 ჰერცი" width="260" height="44"></canvas>
               <span class="eeg-wave-desc">კრეატიულობა, ოცნება. ჭარბი — ADHD-ის ნიმუში, ფოკუსის სირთულე</span>
             </div>
             <div class="eeg-wave-row">
@@ -137,7 +137,7 @@
                 <span class="eeg-wave-name eeg-wave-name--alpha">Alpha</span>
                 <span class="eeg-wave-hz">8–12 Hz</span>
               </div>
-              <canvas class="eeg-canvas" id="wave-alpha" width="260" height="44"></canvas>
+              <canvas class="eeg-canvas" id="wave-alpha" role="img" aria-label="ალფა ტალღა, 8–12 ჰერცი" width="260" height="44"></canvas>
               <span class="eeg-wave-desc">სიმშვიდე, რელაქსაცია. დეფიციტი — შფოთვა, ჰიპერმეფხვილეობა</span>
             </div>
             <div class="eeg-wave-row">
@@ -145,7 +145,7 @@
                 <span class="eeg-wave-name eeg-wave-name--beta">Beta</span>
                 <span class="eeg-wave-hz">12–30 Hz</span>
               </div>
-              <canvas class="eeg-canvas" id="wave-beta" width="260" height="44"></canvas>
+              <canvas class="eeg-canvas" id="wave-beta" role="img" aria-label="ბეტა ტალღა, 12–30 ჰერცი: სწრაფი" width="260" height="44"></canvas>
               <span class="eeg-wave-desc">ფოკუსი, კოგნიცია. ჭარბი — შფოთვა, OCD; დეფიციტი — დეპრესია</span>
             </div>
             <div class="eeg-wave-row">
@@ -153,7 +153,7 @@
                 <span class="eeg-wave-name eeg-wave-name--gamma">Gamma</span>
                 <span class="eeg-wave-hz">30+ Hz</span>
               </div>
-              <canvas class="eeg-canvas" id="wave-gamma" width="260" height="44"></canvas>
+              <canvas class="eeg-canvas" id="wave-gamma" role="img" aria-label="გამა ტალღა, 30 ჰერცზე მეტი: ყველაზე სწრაფი" width="260" height="44"></canvas>
               <span class="eeg-wave-desc">მაღალი კოგნიტიური ფუნქცია, ინტეგრაცია</span>
             </div>
           </div>

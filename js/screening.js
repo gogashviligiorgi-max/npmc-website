@@ -332,6 +332,7 @@
   /* ── Error messages by language ────────────────────────────── */
   const MSG = {
     ka: {
+      labels:    { tests: 'აირჩიეთ ტესტი', name: 'სახელი', surname: 'გვარი', email: 'ელ-ფოსტა', phone: 'ტელეფონი' },
       fillInfo:  'გთხოვთ, შეავსოთ სახელი, გვარი, ელ-ფოსტა და ტელეფონი.',
       answerAll: 'გთხოვთ, უპასუხოთ ყველა კითხვას.',
       sent:      '✓ შედეგები წარმატებით გაიგზავნა. მოგვმართეთ.',
@@ -343,6 +344,7 @@
       crisis:    '<strong>⚠️ თქვენ მონიშნეთ, რომ გქონიათ ფიქრები საკუთარი თავის დაზიანებაზე.</strong> ეს მნიშვნელოვანია — მარტო ნუ დარჩებით ამ ფიქრებთან. თუ ახლა საფრთხეში ხართ, <strong>დარეკეთ 112-ზე</strong> (უფასო, 24/7) ან მიმართეთ უახლოეს გადაუდებელ განყოფილებას. შეგიძლიათ დაგვირეკოთ: <a href="tel:+995511440099">+995 511 44 00 99</a> (ორშ–პარ 10:00–19:00).',
     },
     en: {
+      labels:    { tests: 'Choose a test', name: 'First name', surname: 'Last name', email: 'Email', phone: 'Phone' },
       fillInfo:  'Please fill in your first name, last name, email, and phone number.',
       answerAll: 'Please answer all questions.',
       sent:      '✓ Results sent successfully. We will contact you.',
@@ -354,6 +356,7 @@
       crisis:    '<strong>⚠️ You indicated thoughts of hurting yourself.</strong> This matters — please do not stay alone with these thoughts. If you are in danger now, <strong>call 112</strong> (free, 24/7) or go to the nearest emergency department. You can also call us: <a href="tel:+995511440099">+995 511 44 00 99</a> (Mon–Fri 10:00–19:00).',
     },
     ru: {
+      labels:    { tests: 'Выберите тест', name: 'Имя', surname: 'Фамилия', email: 'Эл. почта', phone: 'Телефон' },
       fillInfo:  'Пожалуйста, заполните имя, фамилию, эл. почту и номер телефона.',
       answerAll: 'Пожалуйста, ответьте на все вопросы.',
       sent:      '✓ Результаты успешно отправлены. Мы свяжемся с вами.',
@@ -410,18 +413,19 @@
 
     const legend = document.createElement('div');
     legend.className = 'scr-options-legend';
+    legend.setAttribute('aria-hidden', 'true'); // every radio already carries its own label
     legend.style.setProperty('--cols', cols);
     legend.innerHTML = `<div class="scr-opt-label"></div>` +
       t.options.map(o => `<div class="scr-opt-label">${o.replace('\n', '<br>')}</div>`).join('');
 
     const rows = t.questions.map((q, qi) => {
       const cells = t.values.map((v, vi) =>
-        `<div class="scr-radio-cell" data-label="${t.options[vi].replace('\n', ' ')}">
+        `<label class="scr-radio-cell" data-label="${t.options[vi].replace('\n', ' ')}">
           <input type="radio" class="scr-radio" name="q${qi}" value="${v}" required aria-label="${t.options[vi].replace('\n', ' ')}">
-        </div>`
+        </label>`
       ).join('');
-      return `<div class="scr-question" style="--cols:${cols}">
-        <div class="scr-q-text"><span class="scr-q-num">${qi + 1}.</span>${q}</div>
+      return `<div class="scr-question" role="radiogroup" aria-labelledby="scrQ${qi}" style="--cols:${cols}">
+        <div class="scr-q-text" id="scrQ${qi}"><span class="scr-q-num">${qi + 1}.</span>${q}</div>
         ${cells}
       </div>`;
     }).join('');
@@ -438,8 +442,10 @@
   tabsEl.addEventListener('click', e => {
     const btn = e.target.closest('.scr-tab');
     if (!btn) return;
-    tabsEl.querySelectorAll('.scr-tab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    tabsEl.querySelectorAll('.scr-tab').forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
     activeTest = btn.dataset.test;
     renderQuestions(activeTest);
     resultEl.hidden = true;
@@ -454,6 +460,7 @@
     // Wait a tick so localStorage is updated by i18n.js first
     setTimeout(() => {
       renderQuestions(activeTest);
+      renderLabels();
       renderConsent();
       resultEl.hidden = true;
       resultEl.innerHTML = '';
@@ -471,8 +478,10 @@
     };
     let valid = true;
     Object.values(fields).forEach(f => {
-      f.classList.remove('error');
-      if (!f.value.trim()) { f.classList.add('error'); valid = false; }
+      const isEmpty = !f.value.trim();
+      f.classList.toggle('error', isEmpty);
+      f.setAttribute('aria-invalid', String(isEmpty));
+      if (isEmpty) valid = false;
     });
     if (!valid) return null;
     return {
@@ -497,6 +506,13 @@
     return raw;
   }
 
+  /* ── Take the visitor to the first question without an answer ── */
+  function focusFirstUnanswered() {
+    const row = [...questionsEl.querySelectorAll('.scr-question')]
+      .find(q => !q.querySelector('input:checked'));
+    if (row) row.querySelector('input').focus();
+  }
+
   /* ── Show Result ────────────────────────────────────────── */
   function showResult(testKey, raw) {
     const t = getTests()[testKey];
@@ -514,6 +530,7 @@
       ${testKey === 'phq9' && raw[8] > 0 ? `<div class="scr-crisis" role="alert" style="margin-top:16px; padding:14px 16px; border-radius:12px; background:rgba(220,38,38,0.12); border:1px solid rgba(220,38,38,0.5); line-height:1.6;">${getMsg().crisis}</div>` : ''}
     `;
     resultEl.hidden = false;
+    resultEl.focus({ preventScroll: true }); // screen readers start reading the result
     resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
@@ -528,6 +545,7 @@
     if (wantsSend && !info) {
       errorMsg.textContent = msg.fillInfo;
       errorMsg.classList.add('visible');
+      section.querySelector('.scr-input.error').focus();
       return;
     }
 
@@ -535,6 +553,7 @@
     if (!raw) {
       errorMsg.textContent = msg.answerAll;
       errorMsg.classList.add('visible');
+      focusFirstUnanswered();
       return;
     }
 
@@ -591,6 +610,14 @@
     }
   });
 
+  /* ── Field labels in the current language ── */
+  function renderLabels() {
+    const { labels } = getMsg();
+    tabsEl.setAttribute('aria-label', labels.tests);
+    Object.entries({ scrName: labels.name, scrSurname: labels.surname, scrEmail: labels.email, scrPhone: labels.phone })
+      .forEach(([id, text]) => { section.querySelector(`label[for="${id}"]`).textContent = text; });
+  }
+
   /* ── Consent (added under the contact fields, in the current language) ── */
   function renderConsent() {
     const grid = section.querySelector('.scr-info-grid');
@@ -612,6 +639,7 @@
 
   /* ── Init ────────────────────────────────────────────────── */
   renderQuestions(activeTest);
+  renderLabels();
   renderConsent();
 
 })();

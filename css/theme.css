@@ -610,3 +610,15 @@ html body > #chatPanel:not(#_).is-open { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html body > #chatPanel:not(#_), .chat-msg, .chat-typing span { transition: none !important; animation: none !important; }
 }
+
+/* ── Accessibility ─────────────────────────────────────────── */
+/* Keyboard users always see where they are; mouse users see no change */
+html body :is(a, button, summary, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--accent-light); outline-offset: 3px;
+}
+.scr-field { min-width: 0; }
+.scr-field__label { display: block; margin-bottom: 6px; font-size: .85rem; color: var(--text-2); }
+.scr-radio-cell { cursor: pointer; }
+#scrResult:focus { outline: none; }
+.nfb-anim-caption { color: var(--accent) !important; }
+.eeg-wave-name--delta { color: #938af5; }

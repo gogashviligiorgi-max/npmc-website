@@ -10,7 +10,7 @@
   <meta name="description" content="4 საერთაშორისოდ ვალიდირებული კითხვარი: PHQ-9, GAD-7, ASRS, CBI. 3 წუთი, უფასოდ, შედეგი მაშინვე.">
   <link rel="canonical" href="https://npmc.ge/screening">
   <link rel="stylesheet" href="css/styles.css?v=6">
-  <link rel="stylesheet" href="css/theme.css?v=5">
+  <link rel="stylesheet" href="css/theme.css?v=6">
   <script src="js/theme-choice.js"></script>
 </head>
 <body>
@@ -55,11 +55,11 @@
       </div>
 
       <!-- Test Tabs -->
-      <div class="scr-tabs fade-up">
-        <button type="button" class="scr-tab active" data-test="phq9">PHQ-9 — დეპრესია</button>
-        <button type="button" class="scr-tab" data-test="gad7">GAD-7 — შფოთვა</button>
-        <button type="button" class="scr-tab" data-test="asrs">ASRS — ADHD</button>
-        <button type="button" class="scr-tab" data-test="cbi">CBI — გადაწვა</button>
+      <div class="scr-tabs fade-up" role="group" aria-label="აირჩიეთ ტესტი">
+        <button type="button" class="scr-tab active" aria-pressed="true" data-test="phq9">PHQ-9 — დეპრესია</button>
+        <button type="button" class="scr-tab" aria-pressed="false" data-test="gad7">GAD-7 — შფოთვა</button>
+        <button type="button" class="scr-tab" aria-pressed="false" data-test="asrs">ASRS — ADHD</button>
+        <button type="button" class="scr-tab" aria-pressed="false" data-test="cbi">CBI — გადაწვა</button>
       </div>
 
       <!-- Form Card -->
@@ -68,10 +68,22 @@
         <!-- Patient Info -->
         <p class="scr-info-label">თქვენი მონაცემები</p>
         <div class="scr-info-grid">
-          <input type="text"  id="scrName"    class="scr-input" placeholder="სახელი"    autocomplete="given-name">
-          <input type="text"  id="scrSurname" class="scr-input" placeholder="გვარი"     autocomplete="family-name">
-          <input type="email" id="scrEmail"   class="scr-input" placeholder="ელ-ფოსტა" autocomplete="email">
-          <input type="tel"   id="scrPhone"   class="scr-input" placeholder="ტელეფონი" autocomplete="tel">
+          <div class="scr-field">
+            <label class="scr-field__label" for="scrName">სახელი</label>
+            <input type="text"  id="scrName"    class="scr-input" aria-describedby="scrErrorMsg" placeholder="სახელი"    autocomplete="given-name">
+          </div>
+          <div class="scr-field">
+            <label class="scr-field__label" for="scrSurname">გვარი</label>
+            <input type="text"  id="scrSurname" class="scr-input" aria-describedby="scrErrorMsg" placeholder="გვარი"     autocomplete="family-name">
+          </div>
+          <div class="scr-field">
+            <label class="scr-field__label" for="scrEmail">ელ-ფოსტა</label>
+            <input type="email" id="scrEmail"   class="scr-input" aria-describedby="scrErrorMsg" placeholder="ელ-ფოსტა" autocomplete="email">
+          </div>
+          <div class="scr-field">
+            <label class="scr-field__label" for="scrPhone">ტელეფონი</label>
+            <input type="tel"   id="scrPhone"   class="scr-input" aria-describedby="scrErrorMsg" placeholder="ტელეფონი" autocomplete="tel">
+          </div>
         </div>
 
         <div class="scr-divider"></div>
@@ -80,7 +92,7 @@
         <div id="scrQuestions"></div>
 
         <!-- Error -->
-        <p class="scr-error-msg" id="scrErrorMsg"></p>
+        <p class="scr-error-msg" id="scrErrorMsg" role="alert"></p>
 
         <!-- Submit -->
         <div class="scr-submit-wrap">
@@ -88,7 +100,7 @@
         </div>
 
         <!-- Result (shown by JS) -->
-        <div id="scrResult" hidden></div>
+        <div id="scrResult" tabindex="-1" hidden></div>
 
       </div><!-- /scr-card -->
     </div>
@@ -140,7 +152,7 @@
   </div>
 
   <script src="js/main.js?v=7"></script>
-  <script src="js/screening.js?v=4"></script>
+  <script src="js/screening.js?v=5"></script>
   <script src="js/neural-bg.js?v=2"></script>
   <script src="js/i18n.js?v=9"></script>
   <script src="js/chat.js?v=2" defer></script>
