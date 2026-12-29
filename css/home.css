@@ -28,6 +28,7 @@ html body .hero .hero__container {
 .brain-stage canvas, .brain-stage img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .brain-stage img { object-fit: contain; transition: opacity .6s ease; }
 .brain-stage canvas { opacity: 0; transition: opacity .6s ease; }
+.brain-stage canvas, .brain-stage img { -webkit-mask-image: linear-gradient(#000 80%, transparent 99%); mask-image: linear-gradient(#000 80%, transparent 99%); }
 .brain-stage.is-live canvas { opacity: 1; }
 .brain-stage.is-live img { opacity: 0; }
 .hero__brain { aspect-ratio: 1; width: 100%; max-width: 560px; justify-self: center; }
@@ -56,7 +57,7 @@ html body .hero .hero__container {
 .method__stage {
   position: sticky; top: calc(var(--nav-h) + 24px); height: min(600px, calc(100vh - var(--nav-h) - 60px));
   border-radius: 28px; border: 1px solid rgba(255,255,255,.08); overflow: hidden;
-  background: radial-gradient(circle at 50% 45%, #1d2136 0%, #11131f 62%, #0d0e18 100%);
+  background: radial-gradient(circle at 50% 38%, #343556 0%, #20223a 48%, #131524 100%);
 }
 .method__stage canvas, .method__stage img { inset: 0 0 34px; height: calc(100% - 34px); }
 .method__stage img { padding: 6%; }
