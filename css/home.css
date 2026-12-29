@@ -106,6 +106,12 @@ html body .hero .hero__container {
   .eeg-line { height: 54px; }
 }
 @media (max-width: 600px) {
+  /* The table of stages in the questions: on a phone each stage is a small block, so nothing is cut */
+  .faq .faq__answer thead { display: none; }
+  .faq .faq__answer :is(table, tbody, tr, td) { display: block; }
+  .faq .faq__answer tr { padding: 10px 0; }
+  .faq .faq__answer td { padding: 1px 0 !important; white-space: normal !important; }
+  .faq .faq__answer td:first-child { font-weight: 600; color: var(--text) !important; }
   .stats .stats__container { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 14px; }
   .stats .stats__item { padding: 16px 8px; }
   .stats .stats__number.stats__number--word { font-size: 1.05rem; }
