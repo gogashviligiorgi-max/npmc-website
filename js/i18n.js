@@ -11,7 +11,7 @@
     ka: {
       htmlLang: 'ka',
       title: 'NPMC — ნეიროფსიქომოდულაციის ცენტრი',
-      metaDesc: 'NPMC — ნეიროფსიქომოდულაციის ცენტრი თბილისში. QEEG, TMS, ნეიროფიდბექი. ინდივიდუალური, მეცნიერულად დასაბუთებული მკურნალობა.',
+      metaDesc: 'ქართულ-ამერიკული კლინიკა თბილისში. ნეიროფსიქომოდულაცია: QEEG ტვინის რუკა, TMS და ფსიქოთერაპია ერთ სეანსში, ნეიროფიდბექი. დეპრესია, შფოთვა, OCD, ADHD.',
 
       nav: {
         logoSub:    'ნეიროფსიქომოდულაციის ცენტრი',
@@ -334,7 +334,7 @@
     en: {
       htmlLang: 'en',
       title: 'NPMC — Neuropsychomodulation Centre',
-      metaDesc: 'NPMC — Neuropsychomodulation Centre in Tbilisi, Georgia. QEEG, TMS, Neurofeedback. Individual, evidence-based treatment.',
+      metaDesc: 'A Georgian-American clinic in Tbilisi. Neuropsychomodulation: QEEG brain mapping, TMS with psychotherapy in one session, neurofeedback. Depression, anxiety, OCD, ADHD.',
 
       nav: {
         logoSub:    'Neuropsychomodulation Centre',
@@ -879,7 +879,7 @@
     ru: {
       htmlLang: 'ru',
       title: 'NPMC — Центр нейропсихомодуляции',
-      metaDesc: 'NPMC — Центр нейропсихомодуляции в Тбилиси, Грузия. QEEG, ТМС, нейробиоуправление. Индивидуальное, научно обоснованное лечение.',
+      metaDesc: 'Грузино-американская клиника в Тбилиси. Нейропсихомодуляция: карта мозга QEEG, ТМС и психотерапия в одном сеансе, нейрофидбек. Депрессия, тревога, ОКР, СДВГ.',
 
       nav: {
         logoSub:    'Центр нейропсихомодуляции',

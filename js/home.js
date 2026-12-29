@@ -21,6 +21,10 @@
       note: 'არ ხართ დარწმუნებული? <a href="/screening.html">შეავსეთ 3-წუთიანი უფასო ტესტი →</a>',
       howLabel: 'როგორ ვმუშაობთ',
       howTitle: 'ნეიროფსიქომოდულაციის ოთხი ეტაპი',
+      howLead: 'ნეიროფსიქომოდულაცია აერთიანებს ტვინის რუკას, მაგნიტურ სტიმულაციას, ფსიქოთერაპიასა და ნეიროფიდბექს ერთ პროგრამაში.',
+      originLabel: 'ქართულ-ამერიკული კლინიკა',
+      originTitle: 'ამერიკული გამოცდილება — ქართული მენტალური ჯანმრთელობისთვის',
+      originText: 'ფსიქოთერაპიას დოქტორი აზა მანთაშაშვილი ატარებს. მისი კლინიკური გამოცდილება <span class="nw">ნიუ-იორკსა</span> და თბილისს აერთიანებს.',
       stageNote: 'ილუსტრაცია, არა პაციენტის რუკა',
       pause: 'ანიმაციის შეჩერება ან გაგრძელება',
       methodsTitle: 'მეთოდები',
@@ -60,6 +64,10 @@
       note: 'Not sure? <a href="/screening.html">Take a free 3-minute test →</a>',
       howLabel: 'How we work',
       howTitle: 'The four stages of neuropsychomodulation',
+      howLead: 'Neuropsychomodulation combines brain mapping, magnetic stimulation, psychotherapy and neurofeedback in one programme.',
+      originLabel: 'A Georgian-American clinic',
+      originTitle: 'American experience for mental health in Georgia',
+      originText: 'Psychotherapy is led by Dr. Aza Mantasashvili, whose clinical experience spans New York and Tbilisi.',
       stageNote: 'Illustration, not a patient’s map',
       pause: 'Pause or resume the animation',
       methodsTitle: 'Our methods',
@@ -99,6 +107,10 @@
       note: 'Не уверены? <a href="/screening.html">Пройдите бесплатный 3-минутный тест →</a>',
       howLabel: 'Как мы работаем',
       howTitle: 'Четыре этапа нейропсихомодуляции',
+      howLead: 'Нейропсихомодуляция объединяет карту мозга, магнитную стимуляцию, психотерапию и нейрофидбек в одной программе.',
+      originLabel: 'Грузино-американская клиника',
+      originTitle: 'Американский опыт для психического здоровья в Грузии',
+      originText: 'Психотерапию проводит <span class="nw">д-р</span> Аза Манташашвили, специалист с клиническим опытом в <span class="nw">Нью-Йорке</span> и Тбилиси.',
       stageNote: 'Иллюстрация, не карта пациента',
       pause: 'Остановить или продолжить анимацию',
       methodsTitle: 'Наши методы',
@@ -178,6 +190,7 @@
     set('[data-h="book"]', L.book);
     set('[data-h="howLabel"]', L.howLabel);
     set('[data-h="howTitle"]', L.howTitle);
+    ['howLead', 'originLabel', 'originTitle', 'originText'].forEach(k => set(`[data-h="${k}"]`, L[k]));
     set('[data-h="methodsTitle"]', L.methodsTitle);
     set('[data-h="stageNote"]', L.stageNote);
     set('.method__steps', L.steps.map((s, i) => `<li class="method__step"><span class="method__num">${i + 1} / ${L.steps.length}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join(''));
