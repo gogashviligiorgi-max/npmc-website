@@ -622,3 +622,11 @@ html body :is(a, button, summary, input, select, textarea, [tabindex="0"]):focus
 #scrResult:focus { outline: none; }
 .nfb-anim-caption { color: var(--accent) !important; }
 .eeg-wave-name--delta { color: #938af5; }
+
+/* ============================================================
+   Soft change from page to page (browsers without it just open the page)
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }

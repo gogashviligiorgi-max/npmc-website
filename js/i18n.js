@@ -31,11 +31,11 @@
       },
 
       hero: {
-        badge:   'QEEG + TMS + ნეიროფიდბექი · ერთ სივრცეში',
-        title:   'თქვენი ტვინი უნიკალურია,<br><span class="hero__title-accent">მკურნალობაც უნდა იყოს ასეთი.</span>',
-        subtitle:'თანამედროვე QEEG დიაგნოსტიკა. TMS ნეირომოდულაცია, ინდივიდუალური ნეიროფიდბექი.<br>ტვინის სკანირებაზე დაყრდნობით ფსიქოთერაპია — ნეიროფსიქომოდულაცია',
+        badge:   'ქართულ-ამერიკული კლინიკა · თბილისი',
+        title:   'ფიქრები არ გასვენებთ? <span class="hero__title-accent">ვმუშაობთ ტვინთან და ფიქრებთან&nbsp;— ერთდროულად.</span>',
+        subtitle:'შფოთვა, აკვიატებული ფიქრები, დეპრესია. ჯერ ვხედავთ თქვენი ტვინის რუკას. შემდეგ მაგნიტურ სტიმულაციას და ფსიქოთერაპიას ერთ სეანსში ვაერთიანებთ. ამას ნეიროფსიქომოდულაცია ჰქვია.',
         btn1:    'დაჯავშნე კონსულტაცია',
-        btn2:    'გაიგე მეთოდების შესახებ',
+        btn2:    'ნახეთ, როგორ ვმუშაობთ',
       },
 
       stats: {
@@ -114,7 +114,7 @@
       brainCompare: {
         tag:      'QEEG შედარება',
         title:    'ტვინის ციფრული რუქა<br>მკურნალობამდე და შემდეგ',
-        subtitle: 'QEEG ზომავს ტვინის ელექტრულ პატერნებს. გაასრიალეთ გამყოფი ხაზი — ნახეთ რეალური ცვლილება.',
+        subtitle: 'QEEG ზომავს ტვინის ელექტრულ პატერნებს. გაასრიალეთ გამყოფი ხაზი — ნახეთ განსხვავება. ეს ილუსტრაციაა და არა კონკრეტული პაციენტის რუკა.',
         tabs:     ['დეპრესია', 'ADHD', 'შფოთვა', 'პანიკური შეტ.', 'OCD', 'PTSD', 'ფობია'],
         before:   '◀ მკურნალობამდე',
         after:    'მკურნალობის შემდეგ ▶',
@@ -354,11 +354,11 @@
       },
 
       hero: {
-        badge:   'QEEG + TMS + Neurofeedback · under one roof',
-        title:   'Your brain is unique,<br><span class="hero__title-accent">your treatment should be too.</span>',
-        subtitle:'Advanced QEEG diagnostics. TMS neuromodulation, personalised neurofeedback.<br>Brain-mapping-based psychotherapy — Neuropsychomodulation',
-        btn1:    'Book a Consultation',
-        btn2:    'Learn About Methods',
+        badge:   'Georgian-American clinic · Tbilisi',
+        title:   'Thoughts that won’t let you rest? <span class="hero__title-accent">We work with the brain and the thoughts&nbsp;— at the same time.</span>',
+        subtitle:'Anxiety, obsessive thoughts, depression. First we look at the map of your brain. Then we combine magnetic stimulation and psychotherapy in one session. We call it neuropsychomodulation.',
+        btn1:    'Book a consultation',
+        btn2:    'See how we work',
       },
 
       stats: {
@@ -437,7 +437,7 @@
       brainCompare: {
         tag:      'QEEG Comparison',
         title:    'The brain\'s digital map<br>before and after treatment',
-        subtitle: 'QEEG measures the brain\'s electrical patterns. Drag the divider — see the real change.',
+        subtitle: 'QEEG measures the brain\'s electrical patterns. Drag the divider — see the difference. This is an illustration, not a patient’s map.',
         tabs:     ['Depression', 'ADHD', 'Anxiety', 'Panic', 'OCD', 'PTSD', 'Phobia'],
         before:   '◀ Before treatment',
         after:    'After treatment ▶',
@@ -899,11 +899,11 @@
       },
 
       hero: {
-        badge:   'QEEG + ТМС + нейробиоуправление · в одном центре',
-        title:   'Ваш мозг уникален,<br><span class="hero__title-accent">и лечение должно быть таким же.</span>',
-        subtitle:'Современная QEEG-диагностика. ТМС-нейромодуляция, индивидуальное нейробиоуправление.<br>Психотерапия на основе карты мозга — нейропсихомодуляция',
+        badge:   'Грузино-американская клиника · Тбилиси',
+        title:   'Мысли не дают покоя? <span class="hero__title-accent">Работаем с&nbsp;мозгом и&nbsp;с&nbsp;мыслями&nbsp;— одновременно.</span>',
+        subtitle:'Тревога, навязчивые мысли, депрессия. Сначала мы видим карту вашего мозга. Затем соединяем магнитную стимуляцию и психотерапию в одном сеансе. Это называется нейропсихомодуляция.',
         btn1:    'Записаться на консультацию',
-        btn2:    'Узнать о методах',
+        btn2:    'Как мы работаем',
       },
 
       stats: {
@@ -982,7 +982,7 @@
       brainCompare: {
         tag:      'Сравнение QEEG',
         title:    'Цифровая карта мозга<br>до и после лечения',
-        subtitle: 'QEEG измеряет электрические паттерны мозга. Перетащите разделитель — увидите реальное изменение.',
+        subtitle: 'QEEG измеряет электрические паттерны мозга. Перетащите разделитель — увидите разницу. Это иллюстрация, а не карта конкретного пациента.',
         tabs:     ['Депрессия', 'СДВГ', 'Тревога', 'Паника', 'ОКР', 'ПТСР', 'Фобия'],
         before:   '◀ До лечения',
         after:    'После лечения ▶',

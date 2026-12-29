@@ -1,14 +1,14 @@
 /* ============================================================
    NPMC — compact home page blocks
    "რა გაწუხებს?"  — tabs: a condition → short explanation → how we help → book / details
-   "როგორ ვმუშაობთ" — 3 steps in a row + 6 method tiles
+   "ნეიროფსიქომოდულაცია" — 4 steps beside the 3D brain (js/brain3d.js) + 6 method tiles
    Text in Georgian, English and Russian; follows the language buttons.
    "დაწვრილებით" opens the existing condition window (openConditionModal in main.js).
    ============================================================ */
 (function () {
   'use strict';
 
-  const ORDER = ['depression', 'anxiety', 'adhd', 'panic', 'ocd', 'sleep', 'ptsd', 'phobia'];
+  const ORDER = ['anxiety', 'ocd', 'depression', 'panic', 'adhd', 'sleep', 'ptsd', 'phobia'];
 
   const T = {
     ka: {
@@ -19,14 +19,18 @@
       book: 'დაჯავშნე კონსულტაცია',
       details: 'დაწვრილებით',
       note: 'არ ხართ დარწმუნებული? <a href="/screening.html">შეავსეთ 3-წუთიანი უფასო ტესტი →</a>',
-      howLabel: 'როგორ ვმუშაობთ',
-      howTitle: 'სამი ნაბიჯი შედეგამდე',
+      howLabel: 'ნეიროფსიქომოდულაცია',
+      howTitle: 'ოთხი ნაბიჯი, ერთი ტვინი — თქვენი',
+      stageNote: 'ილუსტრაცია, არა პაციენტის რუკა',
+      talk: '„მოდი, ამ ფიქრზე ვისაუბროთ“',
+      pause: 'ანიმაციის შეჩერება ან გაგრძელება',
       methodsTitle: 'მეთოდები',
       more: 'დაწვრილებით →',
       steps: [
-        ['QEEG — ტვინის რუკა', '60 წუთი, სრულიად უმტკივნეულო. ვხედავთ, როგორ მუშაობს თქვენი ტვინი.'],
-        ['ინდივიდუალური გეგმა', 'მკურნალობას ვაგებთ თქვენს მონაცემებზე — არა ვარაუდზე.'],
-        ['მკურნალობის კურსი', '10–20 სესია, პროგრესის რეგულარული გაზომვით.'],
+        ['ვხედავთ', 'QEEG — ტვინის რუკა', '60 წუთი, უმტკივნეულოდ. ვხედავთ, რომელი უბანი მუშაობს ზედმეტად აქტიურად და რომელი — სუსტად. მკურნალობის გეგმა აქედან იწყება.'],
+        ['ვცვლით', 'TMS და ფსიქოთერაპია — ერთდროულად', 'მაგნიტური სტიმულაცია თქვენი რუკით შერჩეულ უბანზე მუშაობს. ამავე დროს ფსიქოთერაპევტი გესაუბრებათ იმ ფიქრებსა და ჩვევებზე, რომლებიც გაწუხებთ. TMS — 18 წლიდან.'],
+        ['ვამაგრებთ', 'ნეიროფიდბექი — იმავე დღეს', 'TMS-ის შემდეგ ტვინი ვარჯიშობს. ეკრანზე ხედავთ საკუთარი ტვინის აქტივობას და სწავლობთ მის მართვას.'],
+        ['ვამოწმებთ', 'განმეორებითი QEEG და კითხვარი', 'სრული კურსი 20 სესიაა. ბოლოს ისევ ვზომავთ და ერთად ვნახულობთ, რა შეიცვალა.'],
       ],
       cond: {
         depression: ['დეპრესია', 'დაქვეითებული განწყობა, ენერგიისა და ინტერესის დაკარგვა. QEEG გვიჩვენებს, რა ხდება ტვინში, და მკურნალობას ამაზე ვაგებთ.', ['TMS — FDA-ს მიერ დაშვებული (2008)', 'ნეიროფიდბექი', 'ფსიქოთერაპია']],
@@ -55,14 +59,18 @@
       book: 'Book a consultation',
       details: 'Details',
       note: 'Not sure? <a href="/screening.html">Take a free 3-minute test →</a>',
-      howLabel: 'How we work',
-      howTitle: 'Three steps to results',
+      howLabel: 'Neuropsychomodulation',
+      howTitle: 'Four steps, one brain — yours',
+      stageNote: 'Illustration, not a patient’s map',
+      talk: '“Let’s talk about that thought”',
+      pause: 'Pause or resume the animation',
       methodsTitle: 'Methods',
       more: 'Learn more →',
       steps: [
-        ['QEEG — brain map', '60 minutes, completely painless. We see how your brain works.'],
-        ['A personal plan', 'Treatment built on your data — not on guesswork.'],
-        ['Treatment course', '10–20 sessions, with progress measured regularly.'],
+        ['We look', 'QEEG — a map of the brain', '60 minutes, painless. We see which areas work too hard and which too little. The treatment plan starts here.'],
+        ['We change', 'TMS and psychotherapy — at the same time', 'Magnetic stimulation works on the area chosen from your map. Meanwhile the psychotherapist talks with you about the thoughts and habits that trouble you. TMS — from age 18.'],
+        ['We strengthen', 'Neurofeedback — the same day', 'After TMS the brain trains. You see your own brain activity on a screen and learn to guide it.'],
+        ['We check', 'A repeat QEEG and a questionnaire', 'A full course is 20 sessions. At the end we measure again and look together at what has changed.'],
       ],
       cond: {
         depression: ['Depression', 'Low mood, loss of energy and interest. QEEG shows what is happening in the brain, and we build treatment on it.', ['TMS — FDA-cleared (2008)', 'Neurofeedback', 'Psychotherapy']],
@@ -91,14 +99,18 @@
       book: 'Записаться на консультацию',
       details: 'Подробнее',
       note: 'Не уверены? <a href="/screening.html">Пройдите бесплатный 3-минутный тест →</a>',
-      howLabel: 'Как мы работаем',
-      howTitle: 'Три шага к результату',
+      howLabel: 'Нейропсихомодуляция',
+      howTitle: 'Четыре шага, один мозг — ваш',
+      stageNote: 'Иллюстрация, не карта пациента',
+      talk: '«Давайте поговорим об этой мысли»',
+      pause: 'Остановить или продолжить анимацию',
       methodsTitle: 'Методы',
       more: 'Подробнее →',
       steps: [
-        ['QEEG — карта мозга', '60 минут, совершенно безболезненно. Видим, как работает ваш мозг.'],
-        ['Индивидуальный план', 'Лечение строится на ваших данных, а не на догадках.'],
-        ['Курс лечения', '10–20 сеансов с регулярной оценкой прогресса.'],
+        ['Видим', 'QEEG — карта мозга', '60 минут, безболезненно. Видим, какие зоны работают слишком активно, а какие — слабо. С этого начинается план лечения.'],
+        ['Меняем', 'ТМС и психотерапия — одновременно', 'Магнитная стимуляция действует на зону, выбранную по вашей карте. В это же время психотерапевт говорит с вами о мыслях и привычках, которые вас беспокоят. ТМС — с 18 лет.'],
+        ['Закрепляем', 'Нейробиоуправление — в тот же день', 'После ТМС мозг тренируется. На экране вы видите активность своего мозга и учитесь ею управлять.'],
+        ['Проверяем', 'Повторный QEEG и опросник', 'Полный курс — 20 сеансов. В конце мы измеряем снова и вместе смотрим, что изменилось.'],
       ],
       cond: {
         depression: ['Депрессия', 'Сниженное настроение, потеря энергии и интереса. QEEG показывает, что происходит в мозге, и на этом мы строим лечение.', ['ТМС — разрешено FDA (2008)', 'Нейробиоуправление', 'Психотерапия']],
@@ -131,7 +143,7 @@
   ];
   const svg = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 
-  let current = 'depression';
+  let current = 'anxiety';
 
   function lang() {
     try { return localStorage.getItem('npmc-lang') || document.documentElement.lang || 'ka'; } catch (e) { return document.documentElement.lang || 'ka'; }
@@ -170,7 +182,12 @@
     set('[data-h="howLabel"]', L.howLabel);
     set('[data-h="howTitle"]', L.howTitle);
     set('[data-h="methodsTitle"]', L.methodsTitle);
-    set('.how__steps', L.steps.map((s, i) => `<div class="how__step"><span class="how__num">0${i + 1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join(''));
+    set('[data-h="stageNote"]', L.stageNote);
+    set('[data-h="talk"]', L.talk);
+    set('.method__steps', L.steps.map((s, i) => `<li class="method__step"><span class="method__num">${i + 1} / ${L.steps.length}</span><h3>${s[0]}</h3><h4>${s[1]}</h4><p>${s[2]}</p></li>`).join(''));
+    const pause = document.querySelector('.motion-btn');
+    if (pause) pause.setAttribute('aria-label', L.pause);
+    document.dispatchEvent(new CustomEvent('npmc:steps'));
     set('.how__tiles', L.tiles.map((x, i) => `<a class="how__tile" href="${x[2]}"><span class="ico">${svg(ICONS[i])}</span><span><strong>${x[0]}</strong><small>${x[1]}</small></span></a>`).join(''));
     renderPanel();
     // Testimonial avatars follow the translated names.

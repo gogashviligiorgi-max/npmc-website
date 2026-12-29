@@ -3,6 +3,8 @@
 (function () {
   'use strict';
   const TX = {
+    callBtn:  { ka: 'დარეკვა', en: 'Call', ru: 'Позвонить' },
+    bookBtn:  { ka: 'დაჯავშნე', en: 'Book', ru: 'Записаться' },
     chatBtn:  { ka: 'ჩატი', en: 'Chat', ru: 'Чат' },
     statPers: { ka: 'პერსონალური', en: 'Personal', ru: 'Персонально' },
     statPain: { ka: 'უმტკივნეულო', en: 'Painless', ru: 'Безболезненно' },

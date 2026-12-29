@@ -94,7 +94,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/styles.css?v=6">
+  <link rel="stylesheet" href="css/styles.css?v=7">
   <link rel="stylesheet" href="css/theme.css?v=6">
   <script src="js/theme-choice.js"></script>
 </head>
@@ -279,7 +279,7 @@
       <div class="section-header fade-up">
         <span class="section-tag">QEEG შედარება</span>
         <h2 class="section-title">ტვინის ციფრული რუქა<br>მკურნალობამდე და შემდეგ</h2>
-        <p class="section-subtitle">QEEG ზომავს ტვინის ელექტრულ პატერნებს. გაასრიალეთ გამყოფი ხაზი — ნახეთ რეალური ცვლილება.</p>
+        <p class="section-subtitle">QEEG ზომავს ტვინის ელექტრულ პატერნებს. გაასრიალეთ გამყოფი ხაზი — ნახეთ განსხვავება. ეს ილუსტრაციაა და არა კონკრეტული პაციენტის რუკა.</p>
       </div>
 
       <div class="bc-tabs fade-up">
@@ -310,7 +310,7 @@
             <canvas id="bcAfter" width="420" height="420"></canvas>
           </div>
           <!-- Drag handle -->
-          <div class="bc-handle" id="bcHandle">
+          <div class="bc-handle" id="bcHandle" role="slider" tabindex="0" aria-label="გამყოფი: კურსამდე და კურსის შემდეგ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
             <div class="bc-handle__line"></div>
             <div class="bc-handle__grip">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l-5 7 5 7M16 5l5 7-5 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
@@ -376,7 +376,7 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=7"></script>
+  <script src="js/main.js?v=8"></script>
   <script src="js/chat.js?v=2" defer></script>
 </body>
 </html>

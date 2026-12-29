@@ -1807,8 +1807,10 @@ function startConditionBrainMap(canvasId, conditionKey) {
   function setSlider(frac) {
     frac = Math.max(0.02, Math.min(0.98, frac));
     const pct = frac * 100;
-    afterSide.style.clipPath = 'inset(0 ' + (100 - pct).toFixed(1) + '% 0 0)';
+    // "Before" stays on the left and "after" on the right, as the labels above say.
+    afterSide.style.clipPath = 'inset(0 0 0 ' + pct.toFixed(1) + '%)';
     handle.style.left = pct.toFixed(1) + '%';
+    handle.setAttribute('aria-valuenow', String(Math.round(pct)));
   }
 
   function getX(e) {
@@ -1828,6 +1830,13 @@ function startConditionBrainMap(canvasId, conditionKey) {
   });
   slider.addEventListener('pointerup',   function () { dragging = false; });
   slider.addEventListener('pointercancel', function () { dragging = false; });
+  handle.addEventListener('keydown', function (e) {
+    const now = Number(handle.getAttribute('aria-valuenow')) / 100;
+    const to = { ArrowLeft: now - 0.05, ArrowDown: now - 0.05, ArrowRight: now + 0.05, ArrowUp: now + 0.05, Home: 0, End: 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    setSlider(to);
+  });
 
   /* ---- init: try immediately, then watch for scroll ---- */
   function tryInit() {
